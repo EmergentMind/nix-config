@@ -16,6 +16,9 @@
         gemini-cli
         pi-coding-agent
         ;
+      inherit (pkgs.unstable)
+        antigravity-cli
+        ;
     };
   };
 }
