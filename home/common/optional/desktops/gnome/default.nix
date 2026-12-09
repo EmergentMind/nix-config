@@ -59,7 +59,6 @@
         ;
     }
     ++ [
-      pkgs.gnomeExtensions.x11-gestures
       pkgs.gnomeExtensions.appindicator
       pkgs.gnomeExtensions.dash-to-dock # Allow you to permanently show the dash (icon bar)
       #(pkgs.chromium.override { enableWideVine = true; }) # to allow gui-based extension management

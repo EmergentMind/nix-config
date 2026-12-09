@@ -6,7 +6,6 @@
   environment.gnome.excludePackages = lib.attrValues {
     inherit (pkgs)
 
-      gnome-photos
       gnome-tour
       gnome-text-editor # important otherwise overrides mime-types
       gedit # text editor
