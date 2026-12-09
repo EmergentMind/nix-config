@@ -57,16 +57,20 @@ binds {
   //
   // ========== Focus workspace ==========
   Super+1 {
-    focus-workspace "1_uci"
+    // focus-workspace "1_uci"
+    focus-workspace "uci"
   }
   Super+2 {
-    focus-workspace "2_dev"
+    // focus-workspace "2_dev"
+    focus-workspace "dev"
   }
   Super+3 {
-    focus-workspace "3_edu"
+    // focus-workspace "3_edu"
+    focus-workspace "edu"
   }
   Super+4 {
-    focus-workspace "4_gmz"
+    // focus-workspace "4_gmz"
+    focus-workspace "gmz"
   }
   Super+5 {
     focus-workspace 5
@@ -78,16 +82,20 @@ binds {
     focus-workspace 7
   }
   Super+8 {
-    focus-workspace "8_ref"
+    // focus-workspace "8_ref"
+    focus-workspace "ref"
   }
   Super+9 {
-    focus-workspace "9_com"
+    // focus-workspace "9_com"
+    focus-workspace "com"
   }
   Super+0 {
-    focus-workspace "0_ref"
+    // focus-workspace "0_ref"
+    focus-workspace "mon"
   }
   Super+Y {
-    focus-workspace "Y_qrs"
+    // focus-workspace "Y_qrs"
+    focus-workspace "qrs"
   }
   Super+Period hotkey-overlay-title="Focus workspace previous" {
     focus-workspace-previous
@@ -142,16 +150,20 @@ binds {
   }
   // Center all fully visible columns on screen    // ========== Move windows/columns ==========
   Super+Shift+1 {
-    move-window-to-workspace "1_uci"
+    // move-window-to-workspace "1_uci"
+    move-window-to-workspace "uci"
   }
   Super+Shift+2 {
-    move-window-to-workspace "2_dev"
+    // move-window-to-workspace "2_dev"
+    move-window-to-workspace "dev"
   }
   Super+Shift+3 {
-    move-window-to-workspace "3_edu"
+    // move-window-to-workspace "3_edu"
+    move-window-to-workspace "edu"
   }
   Super+Shift+4 {
-    move-window-to-workspace "4_gmz"
+    // move-window-to-workspace "4_gmz"
+    move-window-to-workspace "gmz"
   }
   Super+Shift+5 {
     move-window-to-workspace "5"
@@ -163,16 +175,20 @@ binds {
     move-window-to-workspace 7
   }
   Super+Shift+8 {
-    move-window-to-workspace "8_ref"
+    // move-window-to-workspace "8_ref"
+    move-window-to-workspace "ref"
   }
   Super+Shift+9 {
-    move-window-to-workspace "9_com"
+    // move-window-to-workspace "9_com"
+    move-window-to-workspace "com"
   }
   Super+Shift+0 {
-    move-window-to-workspace "0_ref"
+    // move-window-to-workspace "0_ref"
+    move-window-to-workspace "mon"
   }
   Super+Shift+Y {
-    move-window-to-workspace "Y_qrs"
+    // move-window-to-workspace "Y_qrs"
+    move-window-to-workspace "qrs"
   }
   Super+Shift+H hotkey-overlay-title="Move column left" {
     move-column-left

@@ -3,49 +3,61 @@
 //
 // ========== Named Workspaces ==========
 //
-workspace "8_ref" {
+// workspace "8_ref" {
+workspace "ref" {
   open-on-output "DP-2"
 }
-workspace "9_com" {
+// workspace "9_com" {
+workspace "com" {
   open-on-output "HDMI-A-1"
 }
-workspace "0_ref" {
+// workspace "0_ref" {
+workspace "mon" {
   open-on-output "DP-3"
 }
-workspace "1_uci" {
+// workspace "1_uci" {
+workspace "uci" {
   open-on-output "DP-1"
 }
-workspace "2_dev" {
+// workspace "2_dev" {
+workspace "dev" {
   open-on-output "DP-1"
 }
-workspace "3_edu" {
+// workspace "3_edu" {
+workspace "edu" {
   open-on-output "DP-1"
 }
-workspace "4_gmz" {
+// workspace "4_gmz" {
+workspace "gmz" {
   open-on-output "DP-1"
 }
-workspace "Y_qrs" {
+// workspace "Y_qrs" {
+workspace "qrs" {
   open-on-output "DP-1"
 }
 // ========== Workspace Assignments ==========
 window-rule {
   match title="^(.*obsidian-vault-01.*)$"
-  open-on-workspace "1_uci"
+  // open-on-workspace "1_uci"
+  open-on-workspace "uci"
 }
 window-rule {
   match app-id="signal"
   match app-id="discord"
   // match app-id="brave-browser"
   match app-id="chromium-browser"
-  open-on-workspace "9_com"
+  // open-on-workspace "9_com"
+  open-on-workspace "com"
 }
 window-rule {
   match app-id="com.mitchellh.ghostty" title="btop"
-  open-on-workspace "0_ref"
+  // open-on-workspace "0_ref"
+  open-on-workspace "mon"
 }
 window-rule {
   match app-id="steam"
-  open-on-workspace "4_gmz"
+  // open-on-workspace "4_gmz"
+  open-on-workspace "gmz"
 }
 window-rule {
   match app-id="com.yubico.yubioath"
@@ -53,5 +65,6 @@ window-rule {
   match app-id="proton.vpn.app.gtk"
   match app-id=".protonvpn-app-wrapped"
   match app-id="^[Ss]potify$"
-  open-on-workspace "Y_qrs"
+  // open-on-workspace "Y_qrs"
+  open-on-workspace "qrs"
 }
