@@ -293,22 +293,16 @@ in
         etc.crypttab.text =
           lib.optionalString (!config.hostSpec.isMinimal && !(builtins.isNull cfg.extraDisks))
             (
+              let
+                keyPath = "${lib.optionalString config.introdus.impermanence.enable config.hostSpec.persistFolder}/luks-secondary-unlock.key";
+              in
               lib.concatMapStringsSep "\n" (
                 d:
                 # FIXME: noauto doesn't work, so path has to be correct or boot fails
                 # investigate a way to use x-systemd.automount mount or similar
-                "${d.name} ${d.path} /luks-secondary-unlock.key noauto,nofail"
+                "${d.name} ${d.path} ${keyPath} noauto,nofail"
               ) cfg.extraDisks
             );
-      }
-      // lib.optionalAttrs config.introdus.impermanence.enable {
-        persistence."${config.hostSpec.persistFolder}" = {
-          files =
-            [ ]
-            ++ lib.optionals (cfg.extraDisks != null) [
-              "/luks-secondary-unlock.key"
-            ];
-        };
       };
 
       # Prevent failure: mdadm: No mail address or alert command - not monitoring
