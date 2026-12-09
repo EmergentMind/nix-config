@@ -45,8 +45,4 @@
     timeout = 3;
   };
 
-  boot.initrd = {
-    systemd.enable = true;
-  };
-
 }

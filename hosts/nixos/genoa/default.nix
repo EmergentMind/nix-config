@@ -73,15 +73,15 @@
   #  batteryPowerServices.enable = true;
 
   boot.initrd = {
-    systemd.enable = true;
     kernelModules = [
     ];
   };
+
   boot.loader = {
     systemd-boot = {
       enable = true;
       # When using plymouth, initrd can expand by a lot each time, so limit how many we keep around
-      configurationLimit = lib.mkDefault 10;
+      configurationLimit = lib.mkDefault 5;
       consoleMode = "max";
     };
     efi.canTouchEfiVariables = true;

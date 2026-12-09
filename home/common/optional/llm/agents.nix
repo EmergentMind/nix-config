@@ -13,7 +13,6 @@
         #codex
         #codex-acp
         crush
-        gemini-cli
         pi-coding-agent
         ;
       inherit (pkgs.unstable)

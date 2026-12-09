@@ -115,7 +115,7 @@ in
         #yubikey-agent.enable = true;
 
         udev.extraRules =
-          lib.optionalString pkgs.stdenv.isLinux ''
+          lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
             # Link/unlink ssh key on yubikey add/remove
             SUBSYSTEM=="usb", ACTION=="add", ATTR{idVendor}=="1050", RUN+="${lib.getBin yubikey-up}/bin/yubikey-up"
             # NOTE: Yubikey 4 has a ID_VENDOR_ID on remove, but not Yubikey 5 BIO, whereas both have a HID_NAME.
@@ -144,7 +144,7 @@ in
       };
 
       # yubikey login / sudo
-      security.pam = lib.optionalAttrs pkgs.stdenv.isLinux {
+      security.pam = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         u2f = {
           enable = true;
           settings = {

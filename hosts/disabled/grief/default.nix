@@ -45,7 +45,6 @@
     timeout = 3;
   };
   boot.initrd = {
-    systemd.enable = true;
     # This mostly mirrors what is generated on qemu from nixos-generate-config in hardware-configuration.nix
     kernelModules = [
       "xhci_pci"

@@ -47,7 +47,7 @@
           "nvtop.nix" # GPU monitor (not available in home-manager)
           "obsidian.nix" # wiki
           "protonvpn.nix" # vpn
-          "scanning.nix" # SANE and simple-scan
+          # "scanning.nix" # SANE and simple-scan
           "thunar.nix" # gui file manager
           "vlc.nix" # media player
           "yubikey.nix" # yubikey related packages and configs
@@ -65,7 +65,6 @@
     services = {
       audio.enable = true;
       silent-sddm.enable = true; # desktop display manager
-      silent-sddm.theme = "default"; # desktop display manager
     };
   };
   # Additional settings not in introdus
@@ -84,7 +83,6 @@
   console.earlySetup = lib.mkDefault true;
 
   boot.initrd = {
-    systemd.enable = true;
     kernelModules = [
       "amdgpu"
     ];
