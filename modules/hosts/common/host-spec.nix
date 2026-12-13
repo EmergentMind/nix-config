@@ -243,7 +243,6 @@
   };
 
   config = {
-    # FIXME: Add an assertion that the wifi category has a corresponding wifi.<cat>.yaml file in nix-secerts/sops/
     assertions =
       let
         # We import these options to HM and NixOS, so need to not fail on HM
