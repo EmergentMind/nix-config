@@ -18,6 +18,7 @@
           "helper-scripts"
           "tools"
           "zellij"
+          "llm/antigravity.nix"
 
           "atuin.nix"
           "authenticator.nix"

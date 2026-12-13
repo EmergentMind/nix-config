@@ -51,6 +51,18 @@ in
       type = lib.types.attrsOf lib.types.anything;
       description = "The attrset describing the network the microvms live on";
     };
+
+    extraInputRules = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      description = "Extra firewall rules to be added for the microvm network";
+    };
+
+    extraDescriptions = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      description = "List of extra microvm description in addition to local host";
+      default = [ ];
+    };
+
   };
 
   imports = [
@@ -130,5 +142,13 @@ in
             config.microvm.stateDir
           ];
     };
+
+    networking.hosts =
+      config.microvm.vms
+      |> lib.attrNames
+      |> lib.map (name: {
+        "${config.microvm.vms.${name}.specialArgs.vmSpecs.ip}" = [ name ];
+      })
+      |> lib.mergeAttrsList;
   };
 }

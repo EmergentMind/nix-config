@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    (lib.custom.microvms.mkMicrovms ./.)
+    (lib.custom.microvm.mkMicrovms ./.)
   ];
   ${namespace}.microvms.vmLan = config.hostSpec.networking.subnets.c-lan;
 }
