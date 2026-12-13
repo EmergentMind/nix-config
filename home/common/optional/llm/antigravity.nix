@@ -29,10 +29,10 @@ let
       # "$HOME/ta"
     ];
     rwDirs = [
-      # "$HOME/.config/antigravity"
-      # "$HOME/.antigravity/"
-      # "$HOME/.gemini/"
-      # "$HOME/.cache/antigravity"
+      "$HOME/.config/antigravity"
+      "$HOME/.gemini/"
+      "$HOME/.agents/"
+      "$HOME/.cache/antigravity"
       "$HOME/dev/nix/"
     ];
     rwFiles = [ ];
@@ -53,6 +53,13 @@ let
       # Supporting assets / user profile / auth metadata
       "gstatic.com" = "*";
       "googleusercontent.com" = "*";
+
+      # Nix resources
+      "nixos.org" = "*";
+      "noogle.dev" = "*";
+      "nix.dev" = "*";
+      "github.com/nix-community" = "*";
+      "nix-community.github.io" = "*";
     };
   };
 in
