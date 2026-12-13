@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agent-sandbox": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797092844,
+        "narHash": "sha256-1T/Na9JGPu1WksFnvP7cmLkjzVSORFHUhSeGH2dnhUM=",
+        "owner": "archie-judd",
+        "repo": "agent-sandbox.nix",
+        "rev": "54421ce5c065a1cb74f65067181b1d9de9b204a6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "archie-judd",
+        "repo": "agent-sandbox.nix",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -106,8 +126,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796826259,
-        "narHash": "sha256-byl25f+ktFUmEaytOmNPALZcJHctsAOHcZ+5MqwnIXM=",
+        "lastModified": 1797122588,
+        "narHash": "sha256-RTUFH3sopptE8xhKo8odXpqhgeD/p2HSlDPfrUljuuY=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
@@ -456,8 +476,8 @@
         "wrappers": "wrappers_2"
       },
       "locked": {
-        "lastModified": 1796831108,
-        "narHash": "sha256-sMXVO8/qOr/Q0VeprcPqWqYNSeo5jsbEBBWKQstzYgs=",
+        "lastModified": 1797120979,
+        "narHash": "sha256-bly/0RODsC+T1HVIjlv6Kd+b8nCl7pJV6TJHgh10In8=",
         "path": "/home/ta/dev/nix/introdus/ta",
         "type": "path"
       },
@@ -562,11 +582,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794510346,
-        "narHash": "sha256-GSEwtiGxsPrqGYQTreWT7d9ErtarEkYnIjHv3tN/3mE=",
+        "lastModified": 1797093503,
+        "narHash": "sha256-aJitPth475V4Bz0mUoVQ8yHR1QJbs4xU2sjFswvMUlM=",
         "ref": "refs/heads/main",
-        "rev": "dd63779d0e6758fd08bd183e35462fb4985d66c4",
-        "revCount": 379,
+        "rev": "1b80ec0455263c186d981fb01aefa2a0a77b6f66",
+        "revCount": 381,
         "type": "git",
         "url": "ssh://olan-forge/emergentmind/nix-secrets.git"
       },
@@ -1258,6 +1278,7 @@
     },
     "root": {
       "inputs": {
+        "agent-sandbox": "agent-sandbox",
         "disko": "disko",
         "emergentvim": "emergentvim",
         "firefox-addons": "firefox-addons",
