@@ -50,22 +50,21 @@ in
         sopsFile = "${sopsFolder}/shared.yaml";
       };
     }
-    // lib.optionalAttrs osConfig.hostSpec.isDevelopment {
-      # LLM tokens, use agents.yaml since it's shared elsewhere
-      # FIXME: This should be automated and synced with other usages in config
-      "tokens/openai" = {
-        sopsFile = "${sopsFolder}/agents.yaml";
-      };
-      "tokens/anthropic" = {
-        sopsFile = "${sopsFolder}/agents.yaml";
-      };
-      "tokens/google" = {
-        sopsFile = "${sopsFolder}/agents.yaml";
-      };
-      "tokens/deepseek" = {
-        sopsFile = "${sopsFolder}/agents.yaml";
-      };
-    }
+    // lib.optionalAttrs osConfig.hostSpec.isDevelopment (
+      # LLM tokens, use agents.yaml since it's shared with modules/hosts/nixos/microvms/agents.nix
+      [
+        "openai"
+        "anthropic"
+        "google"
+        "deepseek"
+      ]
+      |> map (name: {
+        "tokens/${name}" = {
+          sopsFile = "${sopsFolder}/agents.yaml";
+        };
+      })
+      |> lib.mergeAttrsList
+    )
     // yubikeySecrets;
   };
 }
