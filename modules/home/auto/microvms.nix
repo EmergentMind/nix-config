@@ -192,7 +192,7 @@ lib.mkIf (lib.length (lib.attrNames osConfig.microvm.vms) != 0) {
 
               # Execute the bindfs mount
               echo "Mounting $source_abs -> $dest_dir"
-              if ${lib.getExe pkgs.bindfs} "$source_abs" "$dest_dir"; then
+              if ${lib.getExe' pkgs.bindfs "bindfs"} "$source_abs" "$dest_dir"; then
                 echo "Success!"
               else
                 echo "Error: bindfs failed to mount." >&2

@@ -67,8 +67,6 @@
       silent-sddm.enable = true; # desktop display manager
     };
   };
-  # Additional settings not in introdus
-  services.pipewire.jack.enable = true;
 
   # Bluetooth
   services.blueman.enable = true;
