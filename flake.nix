@@ -32,25 +32,26 @@
 
       secrets = nix-secrets.mkSecrets nixpkgs customLib;
 
+      mkSpecialArgs = isDarwin: {
+        inherit
+          inputs
+          outputs
+          namespace
+          secrets
+          isDarwin
+          ;
+        lib = customLib;
+      };
+
       mkHost = host: isDarwin: {
         ${host} =
           let
-            func = if isDarwin then inputs.nix-darwin.lib.darwinSystem else lib.nixosSystem;
-            systemFunc = func;
+            systemFunc = if isDarwin then inputs.nix-darwin.lib.darwinSystem else lib.nixosSystem;
             # Propagate lib.custom into hm
             # see: https://github.com/nix-community/home-manager/pull/3454
           in
           systemFunc {
-            specialArgs = rec {
-              inherit
-                inputs
-                outputs
-                namespace
-                secrets
-                ;
-              lib = customLib;
-              inherit isDarwin;
-            };
+            specialArgs = mkSpecialArgs isDarwin;
             modules = [
               ./hosts/${if isDarwin then "darwin" else "nixos"}/${host}
             ];
@@ -63,17 +64,7 @@
         "${host}Minimal" = lib.nixosSystem {
           # FIXME: This will break when we add aarch64, so set it via in hostSpec maybe?
           system = "x86_64-linux";
-          # FIXME:This should merge with the above specialArgs
-          specialArgs = {
-            inherit
-              inputs
-              outputs
-              namespace
-              secrets
-              ;
-            lib = customLib;
-            isDarwin = false;
-          };
+          specialArgs = mkSpecialArgs false;
           modules = lib.flatten (
             [
               # FIXME: See if we can lift this from elsewhere now that we aren't standalone
