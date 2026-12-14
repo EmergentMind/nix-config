@@ -33,7 +33,9 @@ let
       "$HOME/.gemini/"
       "$HOME/.agents/"
       "$HOME/.cache/antigravity"
+      # nix repos
       "$HOME/dev/nix/"
+      "$HOME/dev/abbot-wiki/"
     ];
     rwFiles = [ ];
     # For git identity, uncomment to bind your host gitconfig (see README):
@@ -60,6 +62,16 @@ let
       "nix.dev" = "*";
       "github.com/nix-community" = "*";
       "nix-community.github.io" = "*";
+
+      # Config resources
+      "noctalia.dev" = "*";
+      "github.com/noctalia-dev" = "*";
+      "niri.org" = "*";
+      "github.com/niri-wm" = "*";
+      "neovim.io" = "*";
+      "github.com/neovim" = "*";
+      "neovide.dev" = "*";
+      "github.com/neovide" = "*";
     };
   };
 in
