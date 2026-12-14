@@ -68,12 +68,11 @@ in
     device = "/dev/mapper/${extraDisk3}";
     fsType = "btrfs";
     options = [
-      "subvol=@media1"
       "compress=zstd"
       "nofail"
       "noauto"
       "x-systemd.automount"
-      "x-systemd.device-timeout=10s"
+      "x-systemd.device-timeout=30s"
       # "x-systemd.mount-timeout=20s"
       # "X-mount.owner=${config.hostSpec.primaryUsername}"
       # "X-mount.mode=755"
@@ -83,12 +82,11 @@ in
     device = "/dev/mapper/${extraDisk4}";
     fsType = "btrfs";
     options = [
-      "subvol=@media2"
       "compress=zstd"
       "nofail"
       "noauto"
       "x-systemd.automount"
-      "x-systemd.device-timeout=10s"
+      "x-systemd.device-timeout=30s"
       # "x-systemd.mount-timeout=20s"
       # "X-mount.owner=${config.hostSpec.primaryUsername}"
       # "X-mount.mode=755"
