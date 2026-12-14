@@ -49,7 +49,6 @@ let
       '';
   };
   # nirius scratchpad doesn't play nicely with fullscreen-window, so this script has to be run manually
-  # FIXME: Would be nice to record the dimensions of the window instead of hardcoding 70%
   niri-fullscreen-window = pkgs.writeShellApplication {
     name = "niri-fullscreen-window";
     runtimeInputs = [
@@ -61,9 +60,10 @@ let
         #!/usr/bin/env bash
         set -euo pipefail
 
-        # Extract App ID
+        # Extract App ID and window ID
         WIN_JSON=$(niri msg --json focused-window)
         APP_ID=$(echo "$WIN_JSON" | jq -r '.app_id // ""')
+        WIN_ID=$(echo "$WIN_JSON" | jq -r '.id // ""')
 
         # If not a nirius scratchpad window, fall back to standard fullscreen
         if [[ "$APP_ID" != *"-scratchpad" ]]; then
@@ -94,20 +94,32 @@ let
             exit 1
         fi
 
+        STATE_FILE="''${XDG_RUNTIME_DIR:-/tmp}/niri-fullscreen-''${WIN_ID}"
+
         # Calculate percentage of monitor space occupied
         PCT_W=$(( WIN_W * 100 / OUT_W ))
         PCT_H=$(( WIN_H * 100 / OUT_H ))
 
-        # If window occupies >= 90% of both width and height, shrink it
+        # If window occupies >= 90% of both width and height, restore saved dimensions (or fall back to 70%)
         # 90 works better due to rounding
         if [[ "$PCT_W" -ge 90 && "$PCT_H" -ge 90 ]]; then
-            RATIO="70%"
+            if [[ -n "$WIN_ID" && -f "$STATE_FILE" ]]; then
+                read -r PREV_W PREV_H < "$STATE_FILE"
+                rm -f "$STATE_FILE"
+                niri msg action set-window-width "$PREV_W"
+                niri msg action set-window-height "$PREV_H"
+            else
+                niri msg action set-window-width "70%"
+                niri msg action set-window-height "70%"
+            fi
         else
-            RATIO="95%"
+            if [[ -n "$WIN_ID" && "$WIN_W" -gt 0 && "$WIN_H" -gt 0 ]]; then
+                printf '%s %s\n' "$WIN_W" "$WIN_H" > "$STATE_FILE"
+            fi
+            niri msg action set-window-width "95%"
+            niri msg action set-window-height "95%"
         fi
 
-        niri msg action set-window-width "$RATIO"
-        niri msg action set-window-height "$RATIO"
         sleep 0.02
         niri msg action center-window
       '';

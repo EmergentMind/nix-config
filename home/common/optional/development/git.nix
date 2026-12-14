@@ -92,7 +92,7 @@ in
         *x86.bin diff=objdump-x86 difftool=objdump-x86
       '';
 
-      # FIXME: revisit this vs use of delta in common/core/git.nix
+      # difftastic is used for `git difftool`, while delta in common/core/git.nix handles `core.pager`
       diff.tool = "difftastic";
       difftool = {
         prompt = "false";

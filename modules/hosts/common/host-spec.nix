@@ -22,11 +22,6 @@
           description = "The primary desktop user on the host";
           default = config.hostSpec.primaryUsername;
         };
-        # FIXME: deprecated. Use either primaryUsername or map over users
-        username = lib.mkOption {
-          type = lib.types.str;
-          description = "The username of the host";
-        };
         hostName = lib.mkOption {
           type = lib.types.str;
           description = "The hostname of the host";

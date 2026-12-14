@@ -23,14 +23,13 @@
       }
     );
 
-    # FIXME: Not sure if these are still needed with uwsm?
+    # Toolkit/app Wayland hints not set automatically by uwsm
     sessionVariables = lib.optionalAttrs osConfig.hostSpec.useWayland {
       QT_QPA_PLATFORM = "wayland";
       GDK_BACKEND = "wayland";
       CLUTTER_BACKEND = "wayland"; # for gnome-shell
       SDL_VIDEODRIVER = "wayland"; # for SDL apps
       NIXOS_OZONE_WL = "1"; # for chromium, vscode, electron, etc
-      XDG_SESSION_TYPE = "wayland";
       # Set by firefox wrapper in nixpkgs, but just in case it's used outside the wrapper?
       MOZ_ENABLE_WAYLAND = "1";
     };
