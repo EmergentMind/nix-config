@@ -1,6 +1,6 @@
 {
   imports = [
-    # ./brave.nix #no longer maintained
+    ./brave.nix
     ./chromium.nix
   ];
 }
