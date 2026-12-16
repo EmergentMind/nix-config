@@ -67,8 +67,6 @@
     };
   };
 
-  # Bluetooth
-  services.blueman.enable = true;
   # Battery services for noctalia
   #  batteryPowerServices.enable = true;
 

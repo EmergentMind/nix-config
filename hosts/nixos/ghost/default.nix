@@ -68,9 +68,6 @@
     };
   };
 
-  # Bluetooth
-  services.blueman.enable = true;
-
   hardware = {
     #graphics.package = pkgs.unstable.mesa;
     graphics.package = pkgs.stable.mesa;
