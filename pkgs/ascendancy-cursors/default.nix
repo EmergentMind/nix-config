@@ -1,7 +1,8 @@
 {
   lib,
   stdenv,
-  librsvg,
+  fontconfig,
+  inkscape,
   xcursorgen,
   src,
 }:
@@ -12,28 +13,26 @@ stdenv.mkDerivation {
   inherit src;
 
   nativeBuildInputs = [
-    librsvg
+    inkscape
     xcursorgen
   ];
 
-  # Replace inkscape with librsvg's rsvg-convert so we don't pull inkscape into
-  # the build closure.
   postPatch = ''
     substituteInPlace build.sh \
-      --replace-fail 'type "inkscape"' 'type "rsvg-convert"' \
-      --replace-fail 'inkscape must be installed' 'rsvg-convert must be installed' \
-      --replace-fail 'inkscape $RAWSVG -i $BASENAME -d 90 --export-filename' 'rsvg-convert --export-id="$BASENAME" -z 1 "$RAWSVG" -o' \
-      --replace-fail 'inkscape $RAWSVG -i $BASENAME -d 180 --export-filename' 'rsvg-convert --export-id="$BASENAME" -z 2 "$RAWSVG" -o' \
-      --replace-fail 'inkscape $RAWSVG -i progress-$i -d 90 --export-filename' 'rsvg-convert --export-id="progress-$i" -z 1 "$RAWSVG" -o' \
-      --replace-fail 'inkscape $RAWSVG -i progress-$i -d 180 --export-filename' 'rsvg-convert --export-id="progress-$i" -z 2 "$RAWSVG" -o' \
-      --replace-fail 'inkscape $RAWSVG -i wait-$i -d 90 --export-filename' 'rsvg-convert --export-id="wait-$i" -z 1 "$RAWSVG" -o' \
-      --replace-fail 'inkscape $RAWSVG -i wait-$i -d 180 --export-filename' 'rsvg-convert --export-id="wait-$i" -z 2 "$RAWSVG" -o'
+      --replace-fail '--export-filename "$DIR1X/$BASENAME.png" > /dev/null' '--export-filename "$DIR1X/$BASENAME.png" > /dev/null 2>&1' \
+      --replace-fail '--export-filename "$DIR2X/$BASENAME.png" > /dev/null' '--export-filename "$DIR2X/$BASENAME.png" > /dev/null 2>&1' \
+      --replace-fail '--export-filename "$DIR1X/progress-$i.png" > /dev/null' '--export-filename "$DIR1X/progress-$i.png" > /dev/null 2>&1' \
+      --replace-fail '--export-filename "$DIR2X/progress-$i.png" > /dev/null' '--export-filename "$DIR2X/progress-$i.png" > /dev/null 2>&1' \
+      --replace-fail '--export-filename "$DIR1X/wait-$i.png" > /dev/null' '--export-filename "$DIR1X/wait-$i.png" > /dev/null 2>&1' \
+      --replace-fail '--export-filename "$DIR2X/wait-$i.png" > /dev/null' '--export-filename "$DIR2X/wait-$i.png" > /dev/null 2>&1'
     substituteInPlace src/cursorList \
       --replace-fail 'n-resize size-size_ver' 'n-resize size_ver'
   '';
 
   buildPhase = ''
     runHook preBuild
+    export HOME="$TMPDIR"
+    export FONTCONFIG_FILE="${fontconfig.out}/etc/fonts/fonts.conf"
     patchShebangs build.sh
     ./build.sh
     runHook postBuild
