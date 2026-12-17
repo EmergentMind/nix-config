@@ -7,17 +7,30 @@
         ]
       },
       "locked": {
-        "lastModified": 1797092844,
-        "narHash": "sha256-1T/Na9JGPu1WksFnvP7cmLkjzVSORFHUhSeGH2dnhUM=",
+        "lastModified": 1797244438,
+        "narHash": "sha256-ARvhQhgKmLeW5jGqgEKW4QOxOcusvWaLW/K78xKqvWY=",
         "owner": "archie-judd",
         "repo": "agent-sandbox.nix",
-        "rev": "54421ce5c065a1cb74f65067181b1d9de9b204a6",
+        "rev": "1afd4ad803c6128f752f93b1660a4b406598e297",
         "type": "github"
       },
       "original": {
         "owner": "archie-judd",
         "repo": "agent-sandbox.nix",
         "type": "github"
+      }
+    },
+    "ascendancy-cursors": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1771528851,
+        "narHash": "sha256-LyCGN+YrIFTIgjuikwJ4rb9N291upkshSaIyoAyIboQ=",
+        "path": "/home/ta/dev/ascendancy-cursors",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/ta/dev/ascendancy-cursors",
+        "type": "path"
       }
     },
     "base16": {
@@ -95,11 +108,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796912355,
-        "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+        "lastModified": 1797255597,
+        "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+        "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
         "type": "github"
       },
       "original": {
@@ -126,8 +139,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1797181738,
-        "narHash": "sha256-aV7XhcCzbIwzkYzq5lhiFAGiosfDjP+9QxC7g3sc3gw=",
+        "lastModified": 1797441965,
+        "narHash": "sha256-032z411VmOGTwU7Kigo5sRm7YlTZNVHnDD1cVlgi6oE=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
@@ -144,11 +157,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1797134568,
-        "narHash": "sha256-i7zO6hN3swZklCRCvxp8K/9gv2D9z2B6BHQpLGxfb1E=",
+        "lastModified": 1797393774,
+        "narHash": "sha256-xtz9x3mjywhcX4xrBFyJ1epCOvvdkfM1u6Olt0640WY=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "beae93fd403c8fd10112d146c628315bc29c385d",
+        "rev": "c511df3cc6a723855fac753ef5e6f2a343fcef44",
         "type": "gitlab"
       },
       "original": {
@@ -476,8 +489,8 @@
         "wrappers": "wrappers_2"
       },
       "locked": {
-        "lastModified": 1797181742,
-        "narHash": "sha256-V68fFiRg1grp47EI4o+3An3x+lDzM3MrHtphQ8kob9A=",
+        "lastModified": 1797441771,
+        "narHash": "sha256-XaDGf8e1NC8FU9d7mxLZKoka/QlDRS+WQj+V7tNtgps=",
         "path": "/home/ta/dev/nix/introdus/ta",
         "type": "path"
       },
@@ -505,11 +518,11 @@
         "wrappers": "wrappers_3"
       },
       "locked": {
-        "lastModified": 1788311027,
-        "narHash": "sha256-6PdkP6ckRqI13G7a51Ie8555yTBbMzL83IW246B/O9I=",
+        "lastModified": 1797283956,
+        "narHash": "sha256-Ywv7f16wktcx/NChGk0lKFlLtS+Pa3DeuDeaPe6SPVA=",
         "ref": "ta",
-        "rev": "3a20f0c9447f7cff04ad7c9a9b6befaaca9f600c",
-        "revCount": 67,
+        "rev": "54109fbf17b43b51cbecee54fd5650fb1f6708ca",
+        "revCount": 74,
         "type": "git",
         "url": "ssh://git@codeberg.org/fidgetingbits/introdus"
       },
@@ -527,11 +540,11 @@
         "spectrum": "spectrum"
       },
       "locked": {
-        "lastModified": 1796148669,
-        "narHash": "sha256-fFQUHk4pH4UgU3KfdW5+FxER3kft7UjLhJDoO3Me0RA=",
+        "lastModified": 1797352853,
+        "narHash": "sha256-z6iS3gawT+X1deq0xGuvsC/CPSCrfWxQ0pFCUDlQHuU=",
         "owner": "microvm-nix",
         "repo": "microvm.nix",
-        "rev": "b3d2faec8b67921d5ddbd424c52bef040f5d17d7",
+        "rev": "c6b40aba8af7524390a4010e403786e6215ac9e6",
         "type": "github"
       },
       "original": {
@@ -582,11 +595,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797093503,
-        "narHash": "sha256-aJitPth475V4Bz0mUoVQ8yHR1QJbs4xU2sjFswvMUlM=",
+        "lastModified": 1797184662,
+        "narHash": "sha256-LmVfdvCgcPJvqfGUWEqaQ5/z35KAT9UMQXUVcBc+0Io=",
         "ref": "refs/heads/main",
-        "rev": "1b80ec0455263c186d981fb01aefa2a0a77b6f66",
-        "revCount": 381,
+        "rev": "ed1252b68e28989836436ed7c07c04670a914aae",
+        "revCount": 382,
         "type": "git",
         "url": "ssh://olan-forge/emergentmind/nix-secrets.git"
       },
@@ -677,16 +690,16 @@
     },
     "nixpkgs-stable_2": {
       "locked": {
-        "lastModified": 1783856661,
-        "narHash": "sha256-ZGP04e+Q6WyQJGA9ZvI5CL6+heGQldbAG9U1T9NGvmU=",
+        "lastModified": 1796465000,
+        "narHash": "sha256-XLk/3XG8HewsCup96zvoSelliDgIY5J/uQJTBHFRLLk=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "569d578509928497eddc3fdbf94a799027050be4",
+        "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -725,11 +738,11 @@
     },
     "nixpkgs-unstable_3": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
@@ -786,11 +799,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1797089183,
-        "narHash": "sha256-8pBgmprtVWV3hA7J31K7NwHl9W8G9B27mjrBEAHa/yM=",
+        "lastModified": 1797330049,
+        "narHash": "sha256-SLcNXthx/POOy9VnQ0bF5uYRz3e6WL+MZzaslFSGesA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
+        "rev": "1a164748c5d5451df848db85587cb879247d700a",
         "type": "github"
       },
       "original": {
@@ -826,11 +839,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797180349,
-        "narHash": "sha256-uhj6PwQx0ToJmvEuxNgE+RqMZkordlpVXcnoGNkVpE0=",
+        "lastModified": 1797438021,
+        "narHash": "sha256-jPON7dJtbS7ojOos8ajZPUFnAB9nDaio79cXK3U8avo=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "6e67787268ad27fa34ea6faaf5d0766885dbaa57",
+        "rev": "97360a3adad6ce85fc4e38f2b98ab8a6ed9002a3",
         "type": "github"
       },
       "original": {
@@ -1279,6 +1292,7 @@
     "root": {
       "inputs": {
         "agent-sandbox": "agent-sandbox",
+        "ascendancy-cursors": "ascendancy-cursors",
         "disko": "disko",
         "emergentvim": "emergentvim",
         "firefox-addons": "firefox-addons",
@@ -1312,11 +1326,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797128311,
-        "narHash": "sha256-DmJMncoJ6X2ngfZLTK0ES/BF8/Zzvk1oLdYQbKVs/mE=",
+        "lastModified": 1797189133,
+        "narHash": "sha256-5vhyAbMpoBmaIejPlXJYcfsQq4PQutbad9qeMzSyRM0=",
         "owner": "uiriansan",
         "repo": "SilentSDDM",
-        "rev": "649014317d78ec93c86cefe05a02291d36beb064",
+        "rev": "8ba4a082409a65465b7221903e91cd4205cceb9c",
         "type": "github"
       },
       "original": {
@@ -1587,11 +1601,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797158828,
-        "narHash": "sha256-MVKRJsPiwjAXprNHn/MHleSATdbkmkUeQCW67++La0o=",
+        "lastModified": 1797338853,
+        "narHash": "sha256-jWY3qgeVmPD37M263jTyQ5uQy+YU4+sWy8lB3MHtqfI=",
         "owner": "BirdeeHub",
         "repo": "nix-wrapper-modules",
-        "rev": "f710da5548a219386a512e2ac041beff943da1ae",
+        "rev": "fc3e6579bb446e6bbdc8f0f11aea149e350fe8f6",
         "type": "github"
       },
       "original": {
