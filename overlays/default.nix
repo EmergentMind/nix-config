@@ -23,6 +23,9 @@ let
       )
       # Other external inputs
       // {
+        ascendancy-cursors = final.callPackage ../pkgs/ascendancy-cursors {
+          src = inputs.ascendancy-cursors;
+        };
       };
 
     linuxModifications =
@@ -47,9 +50,19 @@ let
       });
 
     modifications = final: prev: {
-      # example = prev.example.overrideAttrs (previousAttrs: let ... in {
-      # ...
-      # });
+      # Strip multiline `description: |` from ascendancy.yaml so base16.nix's
+      # pure-Nix `fromYaml.nix` parser (which doesn't support `|` block scalars)
+      # can parse the upstream tinted-theming scheme without IFD.
+      base16-schemes = prev.base16-schemes.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          awk '
+            /^description:[[:space:]]*\|/ { skip = 1; next }
+            skip && /^[[:space:]]/ { next }
+            { skip = 0; print }
+          ' "$out/share/themes/ascendancy.yaml" > "$out/share/themes/ascendancy.yaml.tmp"
+          mv "$out/share/themes/ascendancy.yaml.tmp" "$out/share/themes/ascendancy.yaml"
+        '';
+      });
     };
 
     unstable-packages = final: prev: {

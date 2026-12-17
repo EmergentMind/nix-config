@@ -243,48 +243,23 @@ fmt:
 # ========== Noctalia recipes ==========
 #
 
-# Generate json diff of current noctalia settings
+# Diff static config.toml against GUI-managed state settings.toml
 [group("noctalia")]
 noctalia-diff:
-    @-json-diff <(jq -S . ~/.config/noctalia/settings.json) <(noctalia-shell ipc call state all | jq -S .settings)
+    @-diff -u ~/.config/noctalia/config.toml ~/.local/state/noctalia/settings.toml
 
-# Dump noctalia settings
+# Print GUI-managed noctalia settings overrides
 [group("noctalia")]
-noctalia-json:
-    noctalia-shell ipc call state all | jq -S .settings
+noctalia-toml:
+    cat ~/.local/state/noctalia/settings.toml
 
-# Dump noctalia settings as nix
-[group("noctalia")]
-noctalia-nix:
-    @just noctalia-json | json2nix
-
-# Save current noctalia settings to nix file
-[group("noctalia")]
-noctalia-save:
-    #!/usr/bin/env bash
-    SETTINGS=home/common/optional/desktop/noctalia/settings.nix
-    echo "{ $(just noctalia-json | json2nix)}" > "$SETTINGS"
-
-# Save current noctalia settings to host-specific settings file
-[group("noctalia")]
-noctalia-save-host:
-    #!/usr/bin/env bash
-    SETTINGS=hosts/nixos/$(hostname)/noctalia/settings.nix
-    mkdir -p "$PATH" ||  true
-    echo "{ $(just noctalia-json | json2nix)}" > "$SETTINGS")
-
-# Backup the current noctalia json settings to backup folder
+# Backup the current noctalia state settings to backup folder
 [group("noctalia")]
 noctalia-backup:
-    #!/usr/bin/env bash
-    # A noctalia update can cause an IPC incompatibility that requires restart, but restart wipes
-    # recent settings changes that may have happened and have not yet been caught by noctalia-snapshot-settings
-    # service. A precautionary measure, since it's happened at least once before.
-    # NOTE: If something is broken in the build, this might fail on rebuilds, but not pressing, so just ignore
-    # FIXME: This doesn't work with v5
-    # noctalia ipc call state all | jq -S .settings > ~/.cache/noctalia/backup/settings_pre_rebuild.json 2>/dev/null || true
+    mkdir -p ~/.cache/noctalia/backup
+    cp ~/.local/state/noctalia/settings.toml ~/.cache/noctalia/backup/settings_pre_rebuild.toml 2>/dev/null || true
 
-# Diff current settings against the last rebuild backup
+# Diff current state settings against the last rebuild backup
 [group("noctalia")]
 noctalia-diff-last-backup:
-    @-json-diff <(jq -S . ~/.cache/noctalia/backup/settings_pre_rebuild.json) <(noctalia-shell ipc call state all | jq -S .settings)
+    @-diff -u ~/.cache/noctalia/backup/settings_pre_rebuild.toml ~/.local/state/noctalia/settings.toml

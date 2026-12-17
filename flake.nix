@@ -266,6 +266,10 @@
     #
     # ========= Personal Repositories =========
     #
+    ascendancy-cursors = {
+      url = "path:///home/ta/dev/ascendancy-cursors";
+      flake = false;
+    };
     # this is a separate input for dev hosts that don't have a local copy of introdus
     introdus-git = {
       url = "git+ssh://git@codeberg.org/fidgetingbits/introdus?ref=ta";

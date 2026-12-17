@@ -20,7 +20,7 @@ let
         if [ -n "$WIN_ID" ]; then
              niri msg action focus-window --id "$WIN_ID"
         else
-             noctalia-shell ipc call settings open
+             noctalia msg settings-open
         fi
       '';
   };

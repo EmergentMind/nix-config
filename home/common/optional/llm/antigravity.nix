@@ -36,6 +36,8 @@ let
       # nix repos
       "$HOME/dev/nix/"
       "$HOME/dev/abbot-wiki/"
+      "$HOME/dev/ascendancy-scheme/"
+      "$HOME/dev/ascendancy-cursors/"
     ];
     rwFiles = [ ];
     # For git identity, uncomment to bind your host gitconfig (see README):
