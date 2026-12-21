@@ -44,8 +44,9 @@ window-rule {
 window-rule {
   match app-id="signal"
   match app-id="discord"
-  // match app-id="brave-browser"
-  match app-id="chromium-browser"
+  match app-id="^[Ss]potify$"
+  match app-id="brave-browser"
+  // match app-id="chromium-browser"
   // open-on-workspace "9_com"
   open-on-workspace "com"
 }
@@ -64,7 +65,6 @@ window-rule {
   match app-id="proton-authenticator"
   match app-id="proton.vpn.app.gtk"
   match app-id=".protonvpn-app-wrapped"
-  match app-id="^[Ss]potify$"
   // open-on-workspace "Y_qrs"
   open-on-workspace "qrs"
 }
