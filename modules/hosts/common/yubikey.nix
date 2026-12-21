@@ -89,8 +89,8 @@ in
           #!/usr/bin/env bash
           set -euo pipefail
 
-          rm ${homeDirectory}/.ssh/id_yubikey
-          rm ${homeDirectory}/.ssh/id_yubikey.pub
+          rm -f ${homeDirectory}/.ssh/id_yubikey
+          rm -f ${homeDirectory}/.ssh/id_yubikey.pub
         '';
       };
     in
