@@ -211,6 +211,14 @@ window-rule {
   variable-refresh-rate true
   open-fullscreen true
 }
+// ========== Obsidian ==========
+// Resize certain windows to specific sizes.
+window-rule {
+  match app-id="^[Oo]bsidian$"
+  default-column-width {
+    proportion 0.33333
+  }
+}
 // ========== Steam==========
 window-rule {
   match title="^()$" app-id="^([Ss]team)$"
