@@ -27,7 +27,6 @@
     hdr = lib.mkForce true;
     scaling = "2";
     isAutoStyled = lib.mkForce true;
-    #FIXME: not in stylix yet
     theme = lib.mkForce "ascendancy";
     #wallpaper = ""; # use default since it's overridden by wallpaperDir option for awww settings in home/ta/ghost.nix
   };
