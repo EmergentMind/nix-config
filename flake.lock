@@ -23,8 +23,8 @@
     "ascendancy-cursors": {
       "flake": false,
       "locked": {
-        "lastModified": 1771528851,
-        "narHash": "sha256-LyCGN+YrIFTIgjuikwJ4rb9N291upkshSaIyoAyIboQ=",
+        "lastModified": 1797873145,
+        "narHash": "sha256-M3v2ud9FfYUDpPwfojdoNrSukN2VHyBzjjEXfXYwJ+k=",
         "path": "/home/ta/dev/ascendancy-cursors",
         "type": "path"
       },
@@ -139,8 +139,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1797867277,
-        "narHash": "sha256-XyKbSEIbe3u8O5Qhir7D13ZPBt6/T1u9kajsl8P80HY=",
+        "lastModified": 1797875620,
+        "narHash": "sha256-HFsW5iTZYG6oDpaCaVERJ4ZwsmI772NWjqmKQnLoAiI=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
@@ -489,8 +489,8 @@
         "wrappers": "wrappers_2"
       },
       "locked": {
-        "lastModified": 1797782648,
-        "narHash": "sha256-XaDGf8e1NC8FU9d7mxLZKoka/QlDRS+WQj+V7tNtgps=",
+        "lastModified": 1797874761,
+        "narHash": "sha256-B5dl07FyDSc4WaiXuI3zEXn2l4+MYg/Zex2jsodBwwM=",
         "path": "/home/ta/dev/nix/introdus/ta",
         "type": "path"
       },
