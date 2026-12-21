@@ -52,7 +52,7 @@ in
         in
         pkgs.writeShellApplication {
           name = "yubikey-up";
-          runtimeInputs = lib.attrValues { inherit (pkgs) gawk yubikey-manager; };
+          runtimeInputs = lib.attrValues { inherit (pkgs) gawk systemd yubikey-manager; };
           text = ''
             #!/usr/bin/env bash
             set -euo pipefail
@@ -81,6 +81,9 @@ in
             echo "Creating links to ${homeDirectory}/id_$key_name"
             ln -sf "${homeDirectory}/.ssh/id_$key_name" ${homeDirectory}/.ssh/id_yubikey
             ln -sf "${homeDirectory}/.ssh/yubikeys/id_$key_name.pub" ${homeDirectory}/.ssh/id_yubikey.pub
+
+            # Restart yubikey-touch-detector after USB replug (e.g., KVM/USB switch)
+            systemctl --machine="${config.hostSpec.primaryUsername}@.host" --user try-restart yubikey-touch-detector.service || true
           '';
         };
       yubikey-down = pkgs.writeShellApplication {
