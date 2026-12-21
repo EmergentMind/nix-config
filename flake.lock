@@ -139,8 +139,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1797697120,
-        "narHash": "sha256-viV5w8mcJptDu+tEOalahqVmKhLE7RA17z3nBt7PVnM=",
+        "lastModified": 1797867277,
+        "narHash": "sha256-XyKbSEIbe3u8O5Qhir7D13ZPBt6/T1u9kajsl8P80HY=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
