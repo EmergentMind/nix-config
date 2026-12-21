@@ -66,11 +66,11 @@ lib.mkIf (lib.length (lib.attrNames osConfig.microvm.vms) != 0) {
       mv-binds = "_mv-binds";
       mvlb = "mv-binds";
       mv-unbind = "mv-unbind";
-      mv-unbind-all = "";
+      # mv-unbind-all = "";
       mv-bind = "_mv-bind";
       mvb = "mv-bind";
       # FIXME: finish
-      mv-umount-all = "";
+      # mv-umount-all = "";
 
       # VM-specific helpers that need to be moved
       agent = "ssh nano zla agents"; # Attach to agent session
@@ -184,8 +184,7 @@ lib.mkIf (lib.length (lib.attrNames osConfig.microvm.vms) != 0) {
               fi
 
               # Check if something is already mounted there to prevent stacking
-              # FIXME: Double check this as I don't think it works
-              if findmnt "$dest_dir" >/dev/null 2>&1; then
+              if findmnt --mountpoint "$dest_dir" >/dev/null 2>&1; then
                 echo "Warning: Something is already mounted at '$dest_dir'." >&2
                 return 1
               fi
