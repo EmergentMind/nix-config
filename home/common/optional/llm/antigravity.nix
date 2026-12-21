@@ -38,6 +38,9 @@ let
       "$HOME/dev/abbot-wiki/"
       "$HOME/dev/ascendancy-scheme/"
       "$HOME/dev/ascendancy-cursors/"
+      "$HOME/pub/nix/fidgetingbits/nix-config"
+      "$HOME/pub/nix/fidgetingbits/nix-assets"
+      "$HOME/pub/nix/fidgetingbits/neovim"
     ];
     rwFiles = [ ];
     # For git identity, uncomment to bind your host gitconfig (see README):
