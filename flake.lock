@@ -139,8 +139,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1797875620,
-        "narHash": "sha256-HFsW5iTZYG6oDpaCaVERJ4ZwsmI772NWjqmKQnLoAiI=",
+        "lastModified": 1797881608,
+        "narHash": "sha256-SYn9MPhkkkdVDpdc2Ofd+1uFKz2QaPngPwlLqSIJGSA=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
@@ -482,6 +482,7 @@
         "plugins-pick-resession": "plugins-pick-resession",
         "plugins-resession": "plugins-resession",
         "plugins-telescope-luasnip": "plugins-telescope-luasnip",
+        "plugins-telescope-toggleterm": "plugins-telescope-toggleterm_2",
         "plugins-treesitter-textobjects": "plugins-treesitter-textobjects",
         "plugins-zen-mode": "plugins-zen-mode",
         "pre-commit-hooks": "pre-commit-hooks_2",
@@ -489,8 +490,8 @@
         "wrappers": "wrappers_2"
       },
       "locked": {
-        "lastModified": 1797874761,
-        "narHash": "sha256-B5dl07FyDSc4WaiXuI3zEXn2l4+MYg/Zex2jsodBwwM=",
+        "lastModified": 1797949371,
+        "narHash": "sha256-2/y0/71mzCP0ys3aXvE/R4eWsP3zs1dwsfKPWByywhY=",
         "path": "/home/ta/dev/nix/introdus/ta",
         "type": "path"
       },
@@ -1120,6 +1121,22 @@
       }
     },
     "plugins-telescope-toggleterm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1644448110,
+        "narHash": "sha256-3LbOrix1sTadZh7z5wtwuNKsllqyl3IVhArWdwBCdhM=",
+        "owner": "da-moon",
+        "repo": "telescope-toggleterm.nvim",
+        "rev": "5c1402507f0ad01711196e5d27e9f0606f78b7d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "da-moon",
+        "repo": "telescope-toggleterm.nvim",
+        "type": "github"
+      }
+    },
+    "plugins-telescope-toggleterm_2": {
       "flake": false,
       "locked": {
         "lastModified": 1644448110,

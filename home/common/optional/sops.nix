@@ -9,31 +9,23 @@
 let
   sopsFolder = (lib.toString inputs.nix-secrets) + "/sops";
   homeDirectory = config.home.homeDirectory;
-  # FIXME(yubikey): move this, u2f sops extraction, and other yubi stuff to be set as yubikey module options
-  # so it doesn't doesn't interfere with bootstrapping
+  # FIXME(yubikey): move this and other yubi stuff to be set as yubikey module options
+  # so it doesn't interfere with bootstrapping
   yubikeys = [
     "maya"
     "mara"
     "manu"
   ];
-  yubikeySecrets =
-    # extract to default pam-u2f authfile location for passwordless sudo. see modules/hosts/common/yubikey
-    lib.optionalAttrs osConfig.hostSpec.useYubikey (
-      {
-        "keys/u2f" = {
+  yubikeySecrets = lib.optionalAttrs osConfig.hostSpec.useYubikey (
+    lib.attrsets.mergeAttrsList (
+      lib.lists.map (name: {
+        "keys/ssh/${name}" = {
           sopsFile = "${sopsFolder}/shared.yaml";
-          path = "${homeDirectory}/.config/Yubico/u2f_keys";
+          path = "${homeDirectory}/.ssh/id_${name}";
         };
-      }
-      // lib.attrsets.mergeAttrsList (
-        lib.lists.map (name: {
-          "keys/ssh/${name}" = {
-            sopsFile = "${sopsFolder}/shared.yaml";
-            path = "${homeDirectory}/.ssh/id_${name}";
-          };
-        }) yubikeys
-      )
-    );
+      }) yubikeys
+    )
+  );
 in
 {
   imports = [ inputs.sops-nix.homeManagerModules.sops ];

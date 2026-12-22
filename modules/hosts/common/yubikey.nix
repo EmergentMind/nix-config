@@ -5,6 +5,7 @@
 # available in Issue 14 https://github.com/EmergentMind/nix-config/issues/14
 
 {
+  inputs,
   config,
   pkgs,
   lib,
@@ -146,13 +147,19 @@ in
         pcscd.enable = true; # smartcard service
       };
 
+      sops.secrets."keys/u2f" = {
+        sopsFile = "${(lib.toString inputs.nix-secrets) + "/sops"}/shared.yaml";
+        mode = "0444";
+      };
+
       # yubikey login / sudo
       security.pam = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         u2f = {
           enable = true;
           settings = {
             cue = true; # Tells user they need to press the button
-            authFile = "${homeDirectory}/.config/Yubico/u2f_keys";
+            # Central mapping file, see sops.secrets."keys/u2f" above
+            authFile = config.sops.secrets."keys/u2f".path;
           };
         };
         services = {
