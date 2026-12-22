@@ -153,7 +153,7 @@ in
             ];
           };
         }
-        // (lib.optionalAttrs config.introdus.impermanence.enable {
+        // (lib.optionalAttrs (config.introdus.impermanence.enable or config.hostSpec.isImpermanent) {
           "@persist" = {
             mountpoint = "${config.hostSpec.persistFolder}";
             mountOptions = [
@@ -294,7 +294,10 @@ in
           lib.optionalString (!config.hostSpec.isMinimal && !(builtins.isNull cfg.extraDisks))
             (
               let
-                keyPath = "${lib.optionalString config.introdus.impermanence.enable config.hostSpec.persistFolder}/luks-secondary-unlock.key";
+                keyPath = "${
+                  lib.optionalString (config.introdus.impermanence.enable or config.hostSpec.isImpermanent
+                  ) config.hostSpec.persistFolder
+                }/luks-secondary-unlock.key";
               in
               lib.concatMapStringsSep "\n" (
                 d:

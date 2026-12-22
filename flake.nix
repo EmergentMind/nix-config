@@ -77,6 +77,7 @@
                     };
                   })
                   introdus.overlays.default
+                  self.overlays.default
                 ];
               }
               inputs.home-manager.nixosModules.home-manager
@@ -141,10 +142,14 @@
         rec {
           # Expose custom packages
           _module.args.pkgs = pkgs;
-          packages = lib.packagesFromDirectoryRecursive {
-            callPackage = lib.callPackageWith pkgs;
-            directory = ./pkgs;
-          };
+          packages =
+            (lib.packagesFromDirectoryRecursive {
+              callPackage = lib.callPackageWith pkgs;
+              directory = ./pkgs;
+            })
+            // {
+              inherit (pkgs) ascendancy-cursors;
+            };
           # FIXME: There might be a better way to auto-integrate the introdus formatter
           checks = import ./checks {
             inherit

@@ -7,6 +7,7 @@
 {
   inputs,
   config,
+  options,
   pkgs,
   lib,
   isDarwin,
@@ -98,76 +99,81 @@ in
         '';
       };
     in
-    lib.mkIf config.yubikey.enable {
-      environment.systemPackages = lib.flatten [
-        (lib.attrValues {
-          inherit (pkgs)
-            gnupg
-            yubikey-manager # cli-based authenticator tool. accessed via `ykman`
-            pam_u2f # for yubikey with sudo
-            ;
-          inherit (pkgs.unstable)
-            yubioath-flutter # gui-based authenticator tool. yubioath-desktop on older nixpkg channels
-            ;
+    lib.mkIf config.yubikey.enable (
+      lib.mkMerge [
+        {
+          environment.systemPackages = lib.flatten [
+            (lib.attrValues {
+              inherit (pkgs)
+                gnupg
+                yubikey-manager # cli-based authenticator tool. accessed via `ykman`
+                pam_u2f # for yubikey with sudo
+                ;
+              inherit (pkgs.unstable)
+                yubioath-flutter # gui-based authenticator tool. yubioath-desktop on older nixpkg channels
+                ;
+            })
+            yubikey-up
+            yubikey-down
+          ];
+
+          # Yubikey required services and config. See Dr. Duh NixOS config for reference
+          services = lib.optionalAttrs (!isDarwin) {
+            #yubikey-agent.enable = true;
+
+            udev.extraRules =
+              lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+                # Link/unlink ssh key on yubikey add/remove
+                SUBSYSTEM=="usb", ACTION=="add", ATTR{idVendor}=="1050", RUN+="${lib.getBin yubikey-up}/bin/yubikey-up"
+                # NOTE: Yubikey 4 has a ID_VENDOR_ID on remove, but not Yubikey 5 BIO, whereas both have a HID_NAME.
+                # Yubikey 5 HID_NAME uses "YubiKey" whereas Yubikey 4 uses "Yubikey", so matching on "Yubi" works for both
+                SUBSYSTEM=="hid", ACTION=="remove", ENV{HID_NAME}=="Yubico Yubi*", RUN+="${lib.getBin yubikey-down}/bin/yubikey-down"
+              ''
+              + lib.optionalString config.yubikey.autoScreenLock ''
+                ##
+                # Yubikey 4
+                ##
+
+                # Lock the device if you remove the yubikey (use udevadm monitor -p to debug)
+                SUBSYSTEM=="hid", ACTION=="remove", ENV{HID_NAME}=="Yubico Yubi*", RUN+="${pkgs.systemd}/bin/loginctl lock-sessions"
+              ''
+              + lib.optionalString config.yubikey.autoScreenUnlock ''
+                # FIXME: Change this so it only wakes up the screen to the login screen, xset cmd doesn't work
+                SUBSYSTEM=="hid",\
+                 ACTION=="add",\
+                 ENV{HID_NAME}=="Yubico YubiKey FIDO",\
+                 RUN+="${pkgs.systemd}/bin/loginctl activate 1"
+                 #RUN+="${lib.getBin pkgs.xorg.xset}/bin/xset dpms force on"
+              '';
+
+            udev.packages = [ pkgs.yubikey-personalization ];
+            pcscd.enable = true; # smartcard service
+          };
+
+          # yubikey login / sudo
+          security.pam = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+            u2f = {
+              enable = true;
+              settings = {
+                cue = true; # Tells user they need to press the button
+                # Central mapping file, see sops.secrets."keys/u2f" above
+                authFile = config.sops.secrets."keys/u2f".path;
+              };
+            };
+            services = {
+              login.u2fAuth = true;
+              sudo = {
+                u2fAuth = true;
+              };
+            };
+          };
+        }
+        (lib.optionalAttrs (options ? sops) {
+          sops.secrets."keys/u2f" = {
+            sopsFile = "${(lib.toString inputs.nix-secrets) + "/sops"}/shared.yaml";
+            mode = "0444";
+          };
         })
-        yubikey-up
-        yubikey-down
-      ];
-
-      # Yubikey required services and config. See Dr. Duh NixOS config for reference
-      services = lib.optionalAttrs (!isDarwin) {
-        #yubikey-agent.enable = true;
-
-        udev.extraRules =
-          lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
-            # Link/unlink ssh key on yubikey add/remove
-            SUBSYSTEM=="usb", ACTION=="add", ATTR{idVendor}=="1050", RUN+="${lib.getBin yubikey-up}/bin/yubikey-up"
-            # NOTE: Yubikey 4 has a ID_VENDOR_ID on remove, but not Yubikey 5 BIO, whereas both have a HID_NAME.
-            # Yubikey 5 HID_NAME uses "YubiKey" whereas Yubikey 4 uses "Yubikey", so matching on "Yubi" works for both
-            SUBSYSTEM=="hid", ACTION=="remove", ENV{HID_NAME}=="Yubico Yubi*", RUN+="${lib.getBin yubikey-down}/bin/yubikey-down"
-          ''
-          + lib.optionalString config.yubikey.autoScreenLock ''
-            ##
-            # Yubikey 4
-            ##
-
-            # Lock the device if you remove the yubikey (use udevadm monitor -p to debug)
-            SUBSYSTEM=="hid", ACTION=="remove", ENV{HID_NAME}=="Yubico Yubi*", RUN+="${pkgs.systemd}/bin/loginctl lock-sessions"
-          ''
-          + lib.optionalString config.yubikey.autoScreenUnlock ''
-            # FIXME: Change this so it only wakes up the screen to the login screen, xset cmd doesn't work
-            SUBSYSTEM=="hid",\
-             ACTION=="add",\
-             ENV{HID_NAME}=="Yubico YubiKey FIDO",\
-             RUN+="${pkgs.systemd}/bin/loginctl activate 1"
-             #RUN+="${lib.getBin pkgs.xorg.xset}/bin/xset dpms force on"
-          '';
-
-        udev.packages = [ pkgs.yubikey-personalization ];
-        pcscd.enable = true; # smartcard service
-      };
-
-      sops.secrets."keys/u2f" = {
-        sopsFile = "${(lib.toString inputs.nix-secrets) + "/sops"}/shared.yaml";
-        mode = "0444";
-      };
-
-      # yubikey login / sudo
-      security.pam = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-        u2f = {
-          enable = true;
-          settings = {
-            cue = true; # Tells user they need to press the button
-            # Central mapping file, see sops.secrets."keys/u2f" above
-            authFile = config.sops.secrets."keys/u2f".path;
-          };
-        };
-        services = {
-          login.u2fAuth = true;
-          sudo = {
-            u2fAuth = true;
-          };
-        };
-      };
-    };
+      ]
+    );
 }

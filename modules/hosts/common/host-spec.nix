@@ -240,8 +240,8 @@
   config = {
     assertions =
       let
-        # We import these options to HM and NixOS, so need to not fail on HM
-        isImpermanent = config.introdus.impermanence.enable;
+        # We import these options to HM and NixOS, so need to not fail on HM or minimal hosts
+        isImpermanent = config.introdus.impermanence.enable or config.hostSpec.isImpermanent;
       in
       [
         {

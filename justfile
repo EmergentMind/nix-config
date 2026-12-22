@@ -27,16 +27,10 @@ update-neovim-flake:
   cd /home/ta/dev/nix/neovim && \
   nix flake update introdus
 
-# Run a flake check on the config and installer
+# Run a flake check on the config
 [group("checks")]
 check HOST=`hostname` ARGS="":
     NIXPKGS_ALLOW_UNFREE=1 REPO_PATH=$(pwd) nix flake check \
-        --impure \
-        --keep-going \
-        --show-trace \
-        {{ ARGS }}
-    cd nixos-installer && \
-        NIXPKGS_ALLOW_UNFREE=1 REPO_PATH=$(pwd) nix flake check \
         --impure \
         --keep-going \
         --show-trace \
