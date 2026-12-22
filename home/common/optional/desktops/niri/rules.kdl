@@ -285,3 +285,12 @@ window-rule {
     fixed 720
   }
 }
+// ========== Battle.net ==========
+window-rule {
+  match title="^Battle\\.net$"
+  open-fullscreen false
+  open-maximized false
+  default-column-width {
+    proportion 0.6
+  }
+}
