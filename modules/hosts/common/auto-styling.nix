@@ -64,16 +64,19 @@ in
         package = pkgs.ascendancy-cursors;
       };
 
-      # FIXME: This needs to be synchronized with fonts.nix
+      # Primary fonts (single source of truth; fonts.nix derives fallbacks from stylix.fonts)
       fonts = rec {
         monospace = {
-          name = "FiraMono Nerd Font";
-          package = pkgs.nerd-fonts.fira-mono;
+          name = "FiraMono Nerd Font Mono";
+          package = pkgs.unstable.nerd-fonts.fira-mono;
         };
         sansSerif = monospace;
-        serif = monospace;
+        serif = {
+          name = "Iosevka Nerd Font Mono";
+          package = pkgs.unstable.nerd-fonts.iosevka;
+        };
         emoji = {
-          package = pkgs.nerd-fonts.symbols-only;
+          package = pkgs.unstable.nerd-fonts.symbols-only;
           name = "Nerd Fonts Symbols Only";
         };
         sizes = {
