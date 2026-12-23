@@ -138,8 +138,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1797950622,
-        "narHash": "sha256-VXXsS3shD+iRFf5Szjf7o5wJsbGxSLjFYlcx8sn75Sg=",
+        "lastModified": 1798058888,
+        "narHash": "sha256-A5J8xCHf6ofyH974rXgwaJGiPH1VIJR1tSCGYhWgQiE=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
@@ -489,7 +489,7 @@
         "wrappers": "wrappers_2"
       },
       "locked": {
-        "lastModified": 1797965115,
+        "lastModified": 1797987156,
         "narHash": "sha256-A7egbHY1JgN6vgeVyMuXyD9O996UPwxclFuBTr+mnqI=",
         "path": "/home/ta/dev/nix/introdus/ta",
         "type": "path"
@@ -595,11 +595,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797184662,
-        "narHash": "sha256-LmVfdvCgcPJvqfGUWEqaQ5/z35KAT9UMQXUVcBc+0Io=",
+        "lastModified": 1798058797,
+        "narHash": "sha256-tmiiFuPI93NuPYmsHBHyVR+62lP2Ks8yQzQVo/uTDak=",
         "ref": "refs/heads/main",
-        "rev": "ed1252b68e28989836436ed7c07c04670a914aae",
-        "revCount": 382,
+        "rev": "cd2360e7b2f014feb575c66365ff9e1aa87607a4",
+        "revCount": 383,
         "type": "git",
         "url": "ssh://olan-forge/emergentmind/nix-secrets.git"
       },

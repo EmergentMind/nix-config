@@ -19,6 +19,7 @@ let
         }
         # Any nixpkgs PRs that aren't upstream yet
         // {
+          yubikey-agent = final.callPackage ../pkgs/yubikey-agent { };
         }
       )
       # Other external inputs

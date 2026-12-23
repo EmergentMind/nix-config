@@ -15,6 +15,7 @@ let
     "maya"
     "mara"
     "manu"
+    "macy"
   ];
   yubikeySecrets = lib.optionalAttrs osConfig.hostSpec.useYubikey (
     lib.attrsets.mergeAttrsList (
