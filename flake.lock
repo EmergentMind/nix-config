@@ -489,8 +489,8 @@
         "wrappers": "wrappers_2"
       },
       "locked": {
-        "lastModified": 1797987156,
-        "narHash": "sha256-A7egbHY1JgN6vgeVyMuXyD9O996UPwxclFuBTr+mnqI=",
+        "lastModified": 1798069712,
+        "narHash": "sha256-eKT/tPBt+d3nSIMconfJxKLoluzDXycJf7vBcbhDzok=",
         "path": "/home/ta/dev/nix/introdus/ta",
         "type": "path"
       },
