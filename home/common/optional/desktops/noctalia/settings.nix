@@ -205,6 +205,7 @@
       "chromium"
       "discord"
       "firefox"
+      "yubikey"
     ];
     follow_focused_output = false;
     history_retention_hours = 0;
@@ -219,17 +220,35 @@
     show_actions = true;
     show_app_name = true;
     width = 360;
-    filter = lib.genAttrs [ "chrome" "chromium" "discord" "firefox" ] (app: {
-      allow_permanent = false;
-      allowed_urgencies = [ "critical" ];
-      bypass_dnd = false;
-      enabled = true;
-      match = app;
-      match_content = "";
-      play_sound = false;
-      save_history = true;
-      show_toast = true;
-    });
+    filter =
+      (lib.genAttrs [ "chrome" "chromium" "discord" "firefox" ] (app: {
+        allow_permanent = false;
+        allowed_urgencies = [ "critical" ];
+        bypass_dnd = false;
+        enabled = true;
+        match = app;
+        match_content = "";
+        play_sound = false;
+        save_history = true;
+        show_toast = true;
+      }))
+      // {
+        yubikey = {
+          allow_permanent = false;
+          allowed_urgencies = [
+            "low"
+            "normal"
+            "critical"
+          ];
+          bypass_dnd = false;
+          enabled = true;
+          match = "yubikey";
+          match_content = "";
+          play_sound = false;
+          save_history = true;
+          show_toast = true;
+        };
+      };
   };
   osd = {
     background_opacity = 0.97;
