@@ -39,7 +39,7 @@ hosts/common/core/sops.nix
   ...
 
   secrets = {
-+    # borg password required by nix-config/modules/hosts/nixos/backup
++    # borg password required by nix-config/modules/hosts/backup
 +    "passwords/borg" = {
 +      owner = "root";
 +      group = if pkgs.stdenv.hostPlatform.isLinux then "root" else "wheel";
@@ -85,7 +85,7 @@ Depending how you configure the borg server, user's home locations may not be in
 
 ```nix
 
-nix-config/hosts/nixos/ghost/default.nix
+nix-config/hosts/ghost/default.nix
 
 --------------------
 
@@ -123,10 +123,9 @@ See [this repo](https://github.com/SterlingHooten/borg-backup-exclusions-macos) 
 
 NOTE: Folders containing a .nobackup file will not be backed up!
 
-There are three Exclude Lists:
+There are two Exclude Lists:
 
-- `borg-exclude-common.lst` provides a place to exclude files or directories that are common across Linux and Darwin
+- `borg-exclude-common.lst` provides a place to exclude common files or directories
 - `borg-exclude-linux-core.lst` provides a place to exclude files or directories that are exclusive to Linux
-- `borg-exclude-macos-core.lst` provides a place to exclude files or directories that are exclusive to Darwin
 
 See the comments in each .lst file for instructions on how to add to them.

@@ -48,7 +48,7 @@
           "nvtop.nix" # GPU monitor (not available in home-manager)
           "obsidian.nix" # wiki
           "protonvpn.nix" # vpn
-          "thunar.nix" # gui file manager
+          "luciole.nix" # gui file manager
           "vlc.nix" # media player
           "yubikey.nix" # yubikey related packages and configs
         ])

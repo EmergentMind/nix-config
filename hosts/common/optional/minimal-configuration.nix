@@ -5,9 +5,8 @@
 }:
 {
   imports = lib.map lib.custom.relativeToRoot [
-    # Formerly the platform-agnostic modules/hosts/common set. modules/hosts
-    # itself now also holds every NixOS-only module, so list these explicitly
-    # to keep the minimal install small.
+    # modules/hosts holds every NixOS host module, so list only the core
+    # modules needed here to keep the minimal install small.
     "modules/hosts/auto-styling.nix"
     "modules/hosts/host-spec.nix"
     "modules/hosts/monitors.nix"

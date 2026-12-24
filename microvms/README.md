@@ -2,16 +2,16 @@ This repo uses [microvm.nix](https://microvm-nix.github.io/) with some additiona
 
 Quick structural overview:
 
-`hosts/nixos/<host>/microvms/` - One or more microvms to run on <host>
-`modules/hosts/nixos/microvms` - Functionality for managing microvms on the host (secrets, network, vpn, etc)
-`modules/home/nixos/auto/microvms.nix` - Automatic home-level helpers for microvm management, like zsh aliases, etc.
+`hosts/<host>/microvms/` - One or more microvms to run on <host>
+`modules/hosts/microvms` - Functionality for managing microvms on the host (secrets, network, vpn, etc)
+`modules/home/auto/microvms.nix` - Automatic home-level helpers for microvm management, like zsh aliases, etc.
 `microvms/` - Configuration for host/home level on the microvm itself
 
 The design tries to mimic the idea of isolated "hosts" and "home"
 configurations for the microvms, and will automatically build microvms defined
 by a given host.
 
-We will use `ossa` as an example. The folder `hosts/nixos/ossa/microvms/` exists,
+We will use `ossa` as an example. The folder `hosts/ossa/microvms/` exists,
 so underlying microvms are automatically parsed. There is a folder called `nano`,
 which defines a microvm called nano. This `nano` folder defines custom host-level
 configuration, and can also be used to store any other home-level customization
@@ -19,7 +19,7 @@ as well, like in `home.nix`.
 
 The creation of said per-host microvms is handled by a function called
 `lib.custom.microvm.mkMicrovm` which is called by
-`hosts/nixos/ossa/microvms/default.nix`, though this will eventually be moved
+`hosts/ossa/microvms/default.nix`, though this will eventually be moved
 so it is more generic. This file gets auto-parsed because `mkHost` for a given
 nixos system already has automation such that every .nix file or
 `<folder>/default.nix` file is imported. That said, having to add this file
@@ -38,7 +38,7 @@ as optional behavior like agents software, etc.
 
 ## Networking
 
-This is handled by `modules/hosts/nixos/mcirovms/network.nix` which is automatically
+This is handled by `modules/hosts/microvms/network.nix` which is automatically
 imported for a given microvm.
 
 microvms are placed onto an isolated network managed by the host using a `vbr-microvms` bridge.
@@ -85,7 +85,7 @@ The default host-level configuration for a microvm is defined in
 `microvms/hme/common/core/`. There are other base files in both hosts and home
 that could be used as templates for other microvms, like `agents.nix` which
 will add some baseline tooling. Further per-microvm customization should be
-done in `hosts/nixos/<host>/microvms/<vm-name>/`
+done in `hosts/<host>/microvms/<vm-name>/`
 
 ## Secrets
 

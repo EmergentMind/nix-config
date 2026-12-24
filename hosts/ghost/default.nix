@@ -48,7 +48,7 @@
           "obsidian.nix" # wiki
           "protonvpn.nix" # vpn
           # "scanning.nix" # SANE and simple-scan
-          "thunar.nix" # gui file manager
+          "luciole.nix" # gui file manager
           "vlc.nix" # media player
           "yubikey.nix" # yubikey related packages and configs
           "zsa-keeb.nix" # Moonlander keeb flashing stuff
