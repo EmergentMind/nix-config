@@ -3,7 +3,6 @@
   pkgs,
   config,
   lib,
-  isDarwin,
   namespace,
   secrets,
   ...
@@ -24,7 +23,6 @@ let
   # List of yubikey public keys that will allow auth to any user, across systems
   superPubKeys = genPubKeyList "super";
 
-  platform = if isDarwin then "darwin" else "nixos";
   inherit (config) hostSpec;
 in
 {
@@ -50,20 +48,20 @@ in
                 sopsHashedPasswordFile = lib.optionalString (
                   !config.hostSpec.isMinimal
                 ) config.sops.secrets."passwords/${user}".path;
-                platformPath = lib.custom.relativeToRoot "hosts/common/users/${user}/${platform}.nix";
+                userPath = lib.custom.relativeToRoot "hosts/common/users/${user}/user.nix";
               in
               {
                 name = user;
                 shell = pkgs.zsh; # Default Shell
                 # Adds ssh pub key access to the user to the defined user keys AND the super keys
                 openssh.authorizedKeys.keys = (genPubKeyList user) ++ superPubKeys;
-                home = if isDarwin then "/Users/${user}" else "/home/${user}";
+                home = "/home/${user}";
                 # Decrypt password to /run/secrets-for-users/ so it can be used to create the user
                 hashedPasswordFile = sopsHashedPasswordFile; # Blank if sops isn't working
               }
-              # Add in platform-specific user values if they exist
-              // lib.optionalAttrs (lib.pathExists platformPath) (
-                import platformPath {
+              # Add in user-specific values if they exist
+              // lib.optionalAttrs (lib.pathExists userPath) (
+                import userPath {
                   inherit config lib;
                 }
               );
@@ -81,11 +79,9 @@ in
         };
       };
   }
-  //
-    # Extra platform-specific options
-    lib.optionalAttrs (!isDarwin) {
-      mutableUsers = false; # Required for password to be set via sops during system activation!
-    };
+  // {
+    mutableUsers = false; # Required for password to be set via sops during system activation!
+  };
 }
 // lib.optionalAttrs (inputs ? "home-manager") {
   home-manager =
@@ -122,7 +118,7 @@ in
                 map (fullPathIfExists) [
                   "home/${user}/${hostSpec.hostName}.nix"
                   "home/${user}/common"
-                  "home/${user}/common/${platform}.nix"
+                  "home/${user}/common/session.nix"
                 ]
               ))
               # Static module with common values avoids duplicate file per user
@@ -131,7 +127,7 @@ in
                 {
                   home = {
                     stateVersion = "23.05";
-                    homeDirectory = if isDarwin then "/Users/${user}" else "/home/${user}";
+                    homeDirectory = "/home/${user}";
                     username = "${user}";
                   };
                 }

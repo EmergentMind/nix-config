@@ -10,7 +10,6 @@
   options,
   pkgs,
   lib,
-  isDarwin,
   ...
 }:
 let
@@ -138,7 +137,7 @@ in
           ];
 
           # Yubikey required services and config. See Dr. Duh NixOS config for reference
-          services = lib.optionalAttrs (!isDarwin) {
+          services = {
             yubikey-agent.enable = true;
 
             udev.extraRules =

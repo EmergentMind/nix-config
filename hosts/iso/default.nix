@@ -19,8 +19,8 @@
     (map lib.custom.relativeToRoot [
       # FIXME: Switch this to just import hosts/common/core (though have to be careful to purposefully not add platform file..
       "hosts/common/optional/minimal-user.nix"
-      "modules/hosts/common/host-spec.nix"
-      "modules/hosts/nixos/auto/warnings.nix"
+      "modules/hosts/host-spec.nix"
+      "modules/hosts/auto/warnings.nix"
     ])
     (
       let

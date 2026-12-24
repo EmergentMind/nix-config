@@ -1,31 +1,24 @@
-# IMPORTANT: This is used by NixOS and nix-darwin so options must exist in both!
 {
   inputs,
   outputs,
   config,
   lib,
   pkgs,
-  isDarwin,
   secrets,
   ...
 }:
-let
-  platform = if isDarwin then "darwin" else "nixos";
-  platformModules = "${platform}Modules";
-in
 {
   imports = lib.flatten [
-    inputs.home-manager.${platformModules}.home-manager
-    inputs.sops-nix.${platformModules}.sops
-    inputs.disko.${platformModules}.disko
-    inputs.nix-index-database.${platformModules}.nix-index
+    inputs.home-manager.nixosModules.home-manager
+    inputs.sops-nix.nixosModules.sops
+    inputs.disko.nixosModules.disko
+    inputs.nix-index-database.nixosModules.nix-index
     { programs.nix-index-database.comma.enable = true; } # NOTE: don't enable in hm as well because it will barf eventually
 
     (map lib.custom.relativeToRoot [
-      "modules/hosts/common"
-      "modules/hosts/${platform}"
+      "modules/hosts"
 
-      "hosts/common/core/${platform}.nix"
+      "hosts/common/core/base.nix"
       "hosts/common/core/keyd.nix"
       "hosts/common/core/sops.nix" # Core because it's used for backups, mail
 

@@ -59,7 +59,7 @@
     settings =
       let
         baseSettings = import ./settings.nix { inherit config lib inputs; };
-        hostConfigPath = lib.custom.relativeToRoot "hosts/nixos/${osConfig.hostSpec.hostName}/noctalia.nix";
+        hostConfigPath = lib.custom.relativeToRoot "hosts/${osConfig.hostSpec.hostName}/noctalia.nix";
         hostSettings = if lib.pathExists hostConfigPath then import hostConfigPath else { };
       in
       lib.recursiveUpdate baseSettings hostSettings

@@ -41,7 +41,7 @@
   # rebuild. See the pin recipe in justfile for more information
   boot.loader.systemd-boot.extraEntries =
     let
-      pinned = lib.custom.relativeToRoot "hosts/nixos/${config.hostSpec.hostName}/pinned-boot-entry.conf";
+      pinned = lib.custom.relativeToRoot "hosts/${config.hostSpec.hostName}/pinned-boot-entry.conf";
     in
     lib.optionalAttrs (config.boot.loader.systemd-boot.enable && lib.pathExists pinned) {
       "pinned-stable.conf" = lib.readFile pinned;

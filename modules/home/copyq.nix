@@ -14,12 +14,7 @@
 }:
 let
   cfg = config.programs.copyq;
-  configDir =
-    if (pkgs.stdenv.hostPlatform.isDarwin && !config.xdg.enable) then
-      # TODO(darwin): Someone on Darwin can confirm this
-      "Library/Preferences/copyq"
-    else
-      "${config.xdg.configHome}/copyq";
+  configDir = "${config.xdg.configHome}/copyq";
 in
 {
   options.programs.copyq = {

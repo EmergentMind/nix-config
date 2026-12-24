@@ -144,7 +144,7 @@ in
       ];
     file =
       let
-        hostPath = "hosts/nixos/${osConfig.hostSpec.hostName}/niri";
+        hostPath = "hosts/${osConfig.hostSpec.hostName}/niri";
         finalConfig =
           lib.flatten [
             # order matters

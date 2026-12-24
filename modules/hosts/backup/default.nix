@@ -74,10 +74,6 @@ let
   borgExcludesFile = pkgs.writeText "borg-excludes.lst" (
     lib.concatMapStrings (s: s + "\n") (excludes ++ cfg.borgExcludes)
   );
-  # FIXME(borg): This should be a list of various exclude files eventually
-  darwinExcludesFile = pkgs.writeText "borg-exclude-macos-core.list" (
-    lib.readFile ./borg-exclude-macos-core.list
-  );
 in
 {
   options.services.backup = {
@@ -280,7 +276,6 @@ in
             #shellcheck disable=SC2086
             if borg create $BORG_REMOTE_PATH -v --stats --exclude-caches "$BORG_REMOTE_REPO::$BORG_BACKUP_NAME" $PWD \
               --exclude-if-present .nobackup \
-              ${if pkgs.stdenv.hostPlatform.isDarwin then "--exclude-from ${darwinExcludesFile}" else " "} \
               --exclude-from ${borgExcludesFile}; then
               # NOTE: --glob-archives works like a tag, so we can rename pinned backups with a none matching prefix like pinned-...
               borg prune $BORG_REMOTE_PATH -v --list "$BORG_REMOTE_REPO" --glob-archives "$BORG_HOST-*" $BORG_EXPIRY
@@ -486,9 +481,8 @@ in
         sops.secrets = {
           #FIXME(borg): make this an optional path
           "keys/ssh/borg" = {
-            # FIXME(borg): ATM this is required by nix-darwin PR I'm using
             owner = "root";
-            group = if pkgs.stdenv.hostPlatform.isLinux then "root" else "wheel";
+            group = "root";
             path = "${rootHome}/.ssh/id_borg";
           };
         };

@@ -44,7 +44,7 @@ in
       };
     }
     // lib.optionalAttrs osConfig.hostSpec.isDevelopment (
-      # LLM tokens, use agents.yaml since it's shared with modules/hosts/nixos/microvms/agents.nix
+      # LLM tokens, use agents.yaml since it's shared with modules/hosts/microvms/agents.nix
       [
         "openai"
         "anthropic"

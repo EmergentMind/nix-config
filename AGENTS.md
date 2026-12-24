@@ -7,7 +7,7 @@ Personal NixOS and Home Manager configuration flake (`emergentmind` namespace).
 
 ## Repository Layout
 - `flake.nix`: Consumes `introdus` (`path:///home/ta/dev/nix/introdus/ta`), `emergentvim` (`path:///home/ta/dev/nix/neovim`), `nix-secrets`, and `nix-assets`.
-- `hosts/nixos/`: Host definitions (`genoa`, `ghost`, `grovr`, `gusto`, `iso`).
+- `hosts/`: Host definitions (`genoa`, `ghost`, `grovr`, `gusto`, `iso`).
 - `hosts/common/`, `home/`, `modules/`, `overlays/`, `pkgs/`, `lib/`, `microvms/`.
 - `checks/default.nix`: Runs `introdusLib.checks.mkPreCommitHooks`, `forbid-submodules`, and `destroyed-symlinks`.
 

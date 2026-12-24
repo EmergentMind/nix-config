@@ -112,6 +112,7 @@ As of September 2025, we've been rethinking how to handle multiple users and the
         - microvms/<name> - microvm environments that run on ghost.
       - `grief` - Lab - Qemu VM
       - `gooey` - stage x
+      - `grovr` - sa laptop
       - `guppy` - Remote Install Lab - Qemu VM
       - `gusto` - Theatre mini pc - 3.4GHz N95 (4C/4T), 16GB RAM
       - `iso` - Custom NixOS ISO that incorporates some quality of life configuration for use during installations and recovery
@@ -130,13 +131,8 @@ As of September 2025, we've been rethinking how to handle multiple users and the
 - `modules` - Custom modules to enable special functionality and options.
     - `home` - Custom modules for home-manager
     - `hosts` - Custom modules for hosts
-      - `common` - Custom modules applicable to hosts on either platform
-      - `darwin` - Custom modules specific to darwin-based hosts
-      - `nixos` - Custom modules specific to nixos-based hosts
 - `overlays` - Custom modifications to upstream packages.
 - `pkgs` - Custom packages meant to be shared or upstreamed.
-    - `common` - Custom packages that will work on either nixos or dariwn
-    - `nixos` - Custom packages specific to nixos-based hosts
 
 ## Secrets Management
 

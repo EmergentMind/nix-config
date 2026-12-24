@@ -37,7 +37,7 @@ in
     ];
   };
   #NOTE: The fstab entries are defined for extraDisks here instead of within the
-  # disko part of nix-config/modules/hosts/nixos/disks.nix so that they aren't
+  # disko part of nix-config/modules/hosts/disks.nix so that they aren't
   # formatted and partitioned by disko.
   # auto-unlocking the luks encryption is handled via the disks module though.
   fileSystems."/mnt/extra" = {

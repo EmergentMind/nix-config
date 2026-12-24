@@ -38,7 +38,7 @@ in
     # Anonymous submodule to allow us to specify an isolated vmSpecs
     {
       _module.args.vmSpecs = chainSpecs;
-      imports = [ (lib.custom.relativeToRoot "modules/hosts/nixos/microvms/agents.nix") ];
+      imports = [ (lib.custom.relativeToRoot "modules/hosts/microvms/agents.nix") ];
     }
   ];
 
@@ -88,7 +88,7 @@ in
 
   # This needs to be injected because for now we manually forward a port
   # to ghost, so it needs to not route it over vm-vpn. Priority must be below
-  # the vm-vpn entry in modules/hosts/nixos/microvms/network.nix
+  # the vm-vpn entry in modules/hosts/microvms/network.nix
   # FIXME: This needs to keep in sync with the id in the file above, so could use an option
   systemd.network.networks."20-${config.${namespace}.microvms.vmBridge}" = {
     routingPolicyRules = [

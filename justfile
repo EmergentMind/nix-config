@@ -174,7 +174,7 @@ pin HOST=`hostname`:
         cp_cmd="scp {{ HOST }}:"
     fi
 
-    if [ ! -e "hosts/nixos/{{ HOST }}/" ]; then
+    if [ ! -e "hosts/{{ HOST }}/" ]; then
         echo "ERROR: there is no {{ HOST }} host in this config"
         exit 1
     fi
@@ -185,7 +185,7 @@ pin HOST=`hostname`:
         echo "ERROR: Failed to find nixos generation."
         exit 1
     fi
-    PINNED=hosts/nixos/{{ HOST }}/pinned-boot-entry.conf
+    PINNED=hosts/{{ HOST }}/pinned-boot-entry.conf
     ${cp_cmd}/boot/loader/entries/nixos-generation-$CURRENT.conf $PINNED
     chmod -x $PINNED
     sed -i 's/sort-key nixos/sort-key pinned/' $PINNED
@@ -212,14 +212,14 @@ sync USER HOST PATH:
 facter HOST:
     #!/usr/bin/env bash
     if ssh {{ HOST }} "sudo /bin/sh -c 'nix run --option experimental-features \"nix-command flakes pipe-operators\" nixpkgs#nixos-facter -- -o facter.json' && sudo chmod 644 facter.json" && \
-    scp {{ HOST }}:/home/$USER/facter.json hosts/nixos/{{ HOST }}/ && \
-    chown $USER:$(id -g) hosts/nixos/{{ HOST }}/facter.json; then
+    scp {{ HOST }}:/home/$USER/facter.json hosts/{{ HOST }}/ && \
+    chown $USER:$(id -g) hosts/{{ HOST }}/facter.json; then
         if ! grep facter .gitattributes | grep -q crypt; then
             echo "WARNING: You are potenttially exposing your facter.json file publicly. Add a git-crypt entry to .gitattributes"
             exit 0
         else
-            echo "Added and generated hosts/nixos/{{ HOST }}/facter.json"
-            git add hosts/nixos/{{ HOST }}/facter.json
+            echo "Added and generated hosts/{{ HOST }}/facter.json"
+            git add hosts/{{ HOST }}/facter.json
         fi
     fi
 

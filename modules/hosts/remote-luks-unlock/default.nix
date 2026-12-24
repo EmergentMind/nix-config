@@ -38,7 +38,7 @@ in
             };
             key = lib.mkOption rec {
               type = lib.types.path;
-              default = lib.custom.relativeToRoot "hosts/nixos/${config.hostSpec.hostName}/initrd_ed25519_key";
+              default = lib.custom.relativeToRoot "hosts/${config.hostSpec.hostName}/initrd_ed25519_key";
               example = default;
               description = ''
                 sshd private key as generated with `ssh-keygen -t ed25519 -f initrd_ed25519_key` or similar.\n
