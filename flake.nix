@@ -248,7 +248,9 @@
     # desktop shell
     noctalia = {
       url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      # Keep upstream's nixpkgs lock so nixpkgs-unstable bumps don't force
+      # rebuilding noctalia and to allow binary cache hits if a substituter is added.
+      # inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     # agent sandbox
     agent-sandbox = {

@@ -138,8 +138,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1798069816,
-        "narHash": "sha256-9oYqxpT9NuEmZaFmCrfialVyLuvnXdE4RU63RYNosSI=",
+        "lastModified": 1798070377,
+        "narHash": "sha256-YlJtop8LCexe7m7BjsYFIsoeT70jmeLNac6ev2PGkwg=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
@@ -156,11 +156,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1797912191,
-        "narHash": "sha256-fQ305eq+I0weFl89NoV/tWJy0DKZQMnoheQbXyGnSr4=",
+        "lastModified": 1798084960,
+        "narHash": "sha256-28x+I62jsUFb2RdtPI8Ko8KtDO1T2q/Ybif2imukXsA=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "7e3dc5542c76a778703fe7b71a7cd0016be40eaa",
+        "rev": "2bf4721290ec157012f9356c7d6c8a37ba4d4cd6",
         "type": "gitlab"
       },
       "original": {
@@ -511,6 +511,7 @@
         "plugins-pick-resession": "plugins-pick-resession_2",
         "plugins-resession": "plugins-resession_2",
         "plugins-telescope-luasnip": "plugins-telescope-luasnip_2",
+        "plugins-telescope-toggleterm": "plugins-telescope-toggleterm_2",
         "plugins-treesitter-textobjects": "plugins-treesitter-textobjects_2",
         "plugins-zen-mode": "plugins-zen-mode_2",
         "pre-commit-hooks": "pre-commit-hooks_3",
@@ -518,11 +519,11 @@
         "wrappers": "wrappers_3"
       },
       "locked": {
-        "lastModified": 1797880970,
-        "narHash": "sha256-pHRQxNHr2qddU/NQfhxC6zwyeJooqrZuWSXYEp5UljU=",
+        "lastModified": 1798069749,
+        "narHash": "sha256-0JsSa+mxXW38au3ALMm39HVdnB+a4/yMLsjH3BiFINQ=",
         "ref": "ta",
-        "rev": "3ba1578761b81e4632066821d330b1c981f926a4",
-        "revCount": 89,
+        "rev": "bfe2062f89f761cad3cd03cfca85e960eb5c7d9d",
+        "revCount": 93,
         "type": "git",
         "url": "ssh://git@codeberg.org/fidgetingbits/introdus"
       },
@@ -799,11 +800,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1797808816,
-        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
+        "lastModified": 1797992934,
+        "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+        "rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
         "type": "github"
       },
       "original": {
@@ -811,6 +812,19 @@
         "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
+      }
+    },
+    "nixpkgs_6": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
     "nixvirt": {
@@ -834,16 +848,14 @@
     },
     "noctalia": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1797880384,
-        "narHash": "sha256-tZXP8XZSMiMuZqwcfOG624w2TnzwPvjw+XQy3TlAx2c=",
+        "lastModified": 1798072407,
+        "narHash": "sha256-DGA/a9jHyTB1qAedgil4eMT6clkTAQgRlUFwGGxNM2g=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "454e206ebf0303e69e9ad491cd95cf00dbd01055",
+        "rev": "4990542c2812b4edc6da6148cc95446eeb444096",
         "type": "github"
       },
       "original": {
@@ -1120,6 +1132,22 @@
       }
     },
     "plugins-telescope-toggleterm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1644448110,
+        "narHash": "sha256-3LbOrix1sTadZh7z5wtwuNKsllqyl3IVhArWdwBCdhM=",
+        "owner": "da-moon",
+        "repo": "telescope-toggleterm.nvim",
+        "rev": "5c1402507f0ad01711196e5d27e9f0606f78b7d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "da-moon",
+        "repo": "telescope-toggleterm.nvim",
+        "type": "github"
+      }
+    },
+    "plugins-telescope-toggleterm_2": {
       "flake": false,
       "locked": {
         "lastModified": 1644448110,
