@@ -36,8 +36,6 @@ in
               #checks = ({ value, ... }: lib.all (n: config.users.users ? n) value);
               description = "List of users whose authorized keys will be allowed to LUKs unlock this host";
             };
-            # FIXME: If this key doesn't exist, it actually bails on pathExists and not throwing the assert message
-            # but using lib.types.str didn't seem to fix it. Don't feel like digging atm... as long as it errors
             key = lib.mkOption rec {
               type = lib.types.path;
               default = lib.custom.relativeToRoot "hosts/nixos/${config.hostSpec.hostName}/initrd_ed25519_key";
@@ -168,7 +166,7 @@ in
           extraBin =
             lib.optionalAttrs (!cfg.unlockOnly) {
               ip = lib.getExe' pkgs.iproute2 "ip";
-              ping = lib.getExe' pkgs.iptuils "ping";
+              ping = lib.getExe' pkgs.iputils "ping";
             }
             // lib.optionalAttrs cfg.notify.enable {
               msmtp = lib.getExe' pkgs.msmtp "msmtp";
@@ -235,10 +233,12 @@ in
       };
     assertions = [
       {
-        assertion = lib.pathExists "${config.services.remoteLuksUnlock.ssh.key}";
+        # Use toString instead of string interpolation so Nix checks the path
+        # without trying to copy a missing file into the store first.
+        assertion = lib.pathExists (toString config.services.remoteLuksUnlock.ssh.key);
         message = ''
           You must generate an ssh key:
-            ssh-keygen -t ed25519 -f ${config.services.remoteLuksUnlock.ssh.key}
+            ssh-keygen -t ed25519 -f ${toString config.services.remoteLuksUnlock.ssh.key}
         '';
       }
     ];
