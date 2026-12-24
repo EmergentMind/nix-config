@@ -148,7 +148,7 @@
               directory = ./pkgs;
             })
             // {
-              inherit (pkgs) ascendancy-cursors;
+              inherit (pkgs) ascendancy-cursors yubikey-agent;
             };
           # FIXME: There might be a better way to auto-integrate the introdus formatter
           checks = import ./checks {

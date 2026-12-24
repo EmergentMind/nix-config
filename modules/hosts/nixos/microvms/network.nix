@@ -12,6 +12,27 @@ let
 in
 {
   config = lib.mkIf (lib.length (lib.attrNames config.microvm.vms) != 0) {
+    assertions =
+      let
+        vms = config.microvm.vms;
+      in
+      lib.concatMap (
+        name:
+        let
+          specs = vms.${name}.specialArgs.vmSpecs;
+        in
+        lib.optionals (specs ? allowedPorts) [
+          {
+            assertion = (specs ? ip) && specs.ip != "";
+            message = "microvm '${name}' defines allowedPorts but is missing vmSpecs.ip (required for nftables input-allow rules).";
+          }
+          {
+            assertion = (specs ? mac) && specs.mac != "";
+            message = "microvm '${name}' defines allowedPorts but is missing vmSpecs.mac (required for nftables input-allow rules).";
+          }
+        ]
+      ) (lib.attrNames vms);
+
     boot.kernel.sysctl = {
       "net.ipv4.ip_forward" = lib.mkForce 1;
       "net.ipv6.conf.all.forwarding" = lib.mkForce 1;
@@ -63,7 +84,8 @@ in
     networking.nftables =
       let
         # Add all of the allowed tcp/udp ports for a given VM to the host
-        # FIXME: What if a compromised VM maliciously changes it's ip?
+        # NOTE: Matching ether saddr stops casual IP spoofing; full IP+MAC
+        # anti-spoofing requires a bridge/netdev ingress rule per microvm-<name> tap.
         vms = config.microvm.vms;
         genAllowedInputs =
           vms
@@ -77,8 +99,7 @@ in
               map (
                 proto:
                 map (port: ''
-                  #iifname "${vmBridge}" ip saddr ${specs.ip} ether saddr ${specs.mac} ${proto} dport ${toString port} accept
-                  iifname "${vmBridge}" ip saddr ${specs.ip} ${proto} dport ${toString port} accept
+                  iifname "${vmBridge}" ip saddr ${specs.ip} ether saddr ${specs.mac} ${proto} dport ${toString port} accept
                 '') specs.allowedPorts.${proto}
               ) (lib.attrNames specs.allowedPorts)
             else

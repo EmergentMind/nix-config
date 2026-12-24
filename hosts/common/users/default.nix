@@ -113,13 +113,6 @@ in
           monitors
           ;
       };
-      # FIXME: Common for all users (will include root too!)
-      #sharedModules = map (module: (import module)) (
-      #  map lib.custom.relativeToRoot ([
-      #    "home/common/core"
-      #    (if isDarwin then "home/common/core/darwin.nix" else "home/common/core/nixos.nix")
-      #  ])
-      #);
       # Add all non-root users to home-manager
       users =
         (lib.mergeAttrsList (

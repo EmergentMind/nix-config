@@ -35,7 +35,15 @@ in
       autoScreenUnlock = lib.mkOption {
         default = false;
         type = lib.types.bool;
-        description = "Unlock screen on yubikey insert";
+        description = "Wake screen on yubikey insert (requires screenWakeCommand).";
+      };
+      screenWakeCommand = lib.mkOption {
+        default = null;
+        type = lib.types.nullOr lib.types.str;
+        description = "Command run as the primary user (via systemd-run --user) to wake monitors when autoScreenUnlock is enabled.";
+        example = lib.literalExpression ''
+          "''${pkgs.niri}/bin/niri msg action power-on-monitors"
+        '';
       };
       autoScreenLock = lib.mkOption {
         default = false;
@@ -62,7 +70,7 @@ in
             serial=$(ykman list | awk '{print $NF}')
             # If it got unplugged before we ran, just don't bother
             if [ -z "$serial" ]; then
-              # FIXME(yubikey): Warn probably
+              echo "WARNING: yubikey-up ran with no YubiKey detected (unplugged before script ran)."
               exit 0
             fi
 
@@ -105,6 +113,15 @@ in
     lib.mkIf config.yubikey.enable (
       lib.mkMerge [
         {
+          assertions = [
+            {
+              assertion =
+                !config.yubikey.autoScreenUnlock
+                || (config.yubikey.screenWakeCommand != null && config.yubikey.screenWakeCommand != "");
+              message = "yubikey.screenWakeCommand must be set to a non-empty command when yubikey.autoScreenUnlock is enabled.";
+            }
+          ];
+
           environment.systemPackages = lib.flatten [
             (lib.attrValues {
               inherit (pkgs)
@@ -140,14 +157,14 @@ in
                 # Lock the device if you remove the yubikey (use udevadm monitor -p to debug)
                 SUBSYSTEM=="hid", ACTION=="remove", ENV{HID_NAME}=="Yubico Yubi*", RUN+="${pkgs.systemd}/bin/loginctl lock-sessions"
               ''
-              + lib.optionalString config.yubikey.autoScreenUnlock ''
-                # FIXME: Change this so it only wakes up the screen to the login screen, xset cmd doesn't work
-                SUBSYSTEM=="hid",\
-                 ACTION=="add",\
-                 ENV{HID_NAME}=="Yubico YubiKey FIDO",\
-                 RUN+="${pkgs.systemd}/bin/loginctl activate 1"
-                 #RUN+="${lib.getBin pkgs.xorg.xset}/bin/xset dpms force on"
-              '';
+              +
+                lib.optionalString (config.yubikey.autoScreenUnlock && config.yubikey.screenWakeCommand != null)
+                  ''
+                    SUBSYSTEM=="hid",\
+                     ACTION=="add",\
+                     ENV{HID_NAME}=="Yubico YubiKey FIDO",\
+                     RUN+="${pkgs.systemd}/bin/systemd-run --machine=${config.hostSpec.primaryUsername}@.host --user --collect ${config.yubikey.screenWakeCommand}"
+                  '';
 
             udev.packages = [ pkgs.yubikey-personalization ];
             pcscd.enable = true; # smartcard service
