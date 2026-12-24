@@ -84,8 +84,11 @@ in
             ln -sf "${homeDirectory}/.ssh/id_$key_name" ${homeDirectory}/.ssh/id_yubikey
             ln -sf "${homeDirectory}/.ssh/yubikeys/id_$key_name.pub" ${homeDirectory}/.ssh/id_yubikey.pub
 
-            # Restart yubikey-touch-detector after USB replug (e.g., KVM/USB switch)
-            systemctl --machine="${config.hostSpec.primaryUsername}@.host" --user try-restart yubikey-touch-detector.service || true
+            # Restart yubikey-touch-detector after USB replug (e.g., KVM/USB switch).
+            # Delay briefly via a transient user timer so udev finishes binding all
+            # hidraw (FIDO/U2F) interfaces before the detector rescans /dev.
+            # Using a fixed unit name also debounces rapid switch toggles.
+            systemd-run --machine="${config.hostSpec.primaryUsername}@.host" --user --collect --on-active=2s --timer-property=AccuracySec=100ms --unit=yubikey-touch-detector-replug systemctl --user try-restart yubikey-touch-detector.service || true
           '';
         };
       yubikey-down = pkgs.writeShellApplication {
