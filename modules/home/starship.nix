@@ -209,37 +209,54 @@ in
           |> lib.fromTOML
           |> lib.recursiveUpdate settings';
       };
-    # enable transient prompt for Zsh
+    # Enable transient prompt for Zsh using the recursive-edit zle-line-init
+    # pattern, registered via zvm_after_init_commands so zsh-vi-mode doesn't
+    # overwrite it (while preserving atuin_init and zvm's own line-init setup).
     programs.zsh.initContent =
       lib.optionalString (config.programs.starship.enable && config.programs.starship.enableTransience)
         ''
-          TRANSIENT_PROMPT=$(starship module character)
+          TRANSIENT_PROMPT="$(starship module character) "
 
-          function zle-line-init() {
-          emulate -L zsh
+          _starship_transient_line_init() {
+            emulate -L zsh
+            [[ $CONTEXT == start ]] || return 0
 
-          [[ $CONTEXT == start ]] || return 0
-          while true; do
+            # Keep zsh-vi-mode's per-prompt setup (initial mode & cursor shape).
+            (( $+functions[zvm_zle-line-init] )) && zvm_zle-line-init
+
+            while true; do
               zle .recursive-edit
               local -i ret=$?
               [[ $ret == 0 && $KEYS == $'\4' ]] || break
               [[ -o ignore_eof ]] || exit 0
-          done
+            done
 
-          local saved_prompt=$PROMPT
-          local saved_rprompt=$RPROMPT
+            local saved_prompt=$PROMPT
+            local saved_rprompt=$RPROMPT
 
-          PROMPT=$TRANSIENT_PROMPT
-          zle .reset-prompt
-          PROMPT=$saved_prompt
+            PROMPT=$TRANSIENT_PROMPT
+            RPROMPT=""
+            zle .reset-prompt
 
-          if (( ret )); then
+            PROMPT=$saved_prompt
+            RPROMPT=$saved_rprompt
+
+            if (( ret )); then
               zle .send-break
-          else
+            else
               zle .accept-line
-          fi
-          return ret
+            fi
+            return ret
           }
+
+          _starship_register_transient() {
+            zle -N zle-line-init _starship_transient_line_init
+          }
+          if (( $+functions[zvm_after_init] )) || [[ -n "''${zvm_after_init_commands+x}" ]]; then
+            zvm_after_init_commands+=(_starship_register_transient)
+          else
+            _starship_register_transient
+          fi
         '';
   };
 }

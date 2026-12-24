@@ -138,8 +138,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1798137498,
-        "narHash": "sha256-bDmqM0ElQQGUli64x2/gNXFkfr5ZbEoeIZ6ciKnhIyg=",
+        "lastModified": 1798140452,
+        "narHash": "sha256-WO+SZL88pezqHnmk13/0KHkV3SkKxaTqlGVpwfXcouU=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
@@ -489,7 +489,7 @@
         "wrappers": "wrappers_2"
       },
       "locked": {
-        "lastModified": 1798136753,
+        "lastModified": 1798139553,
         "narHash": "sha256-/Xtki/fvTcCiT6+OPfjM13lfkvRrwf2JWgopJvPebxI=",
         "path": "/home/ta/dev/nix/introdus/ta",
         "type": "path"
