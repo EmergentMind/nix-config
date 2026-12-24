@@ -97,6 +97,7 @@
       "amdgpu.dcdebugmask=0x400" # Allegedly might help with some crashes
       "split_lock_detect=off" # Alleged gaming perf increase
       "amdgpu.modeset=1" # explicitly have driver perform KMS (Kernel Mode Setting) during initialization to get higher resolution console output during boot
+      "ttm.pages_limit=4194304" # Cap TTM/GTT pool at 16 GiB (default ~50% RAM ≈ 31 GiB) to prevent OOM kills under memory pressure
     ]
     ++ (lib.map (
       m: "video=${m.name}:${lib.toString m.width}x${lib.toString m.height}@${lib.toString m.refreshRate}"
@@ -104,6 +105,12 @@
 
     # Fix for XBox controller disconnects
     extraModprobeConfig = "options bluetooth disable_ertm=1 ";
+  };
+
+  # Add a compressed RAM swap cushion so transient spikes don't immediately invoke the OOM killer
+  zramSwap = {
+    enable = true;
+    memoryPercent = 25;
   };
 
   environment.etc."gitconfig".text = ''
