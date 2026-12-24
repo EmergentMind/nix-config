@@ -52,6 +52,8 @@
           "vlc.nix" # media player
           "yubikey.nix" # yubikey related packages and configs
           "zsa-keeb.nix" # Moonlander keeb flashing stuff
+          "logitech-mouse.nix" # G502 config via ratbagd/piper
+          "razer-orbweaver.nix" # Orbweaver lighting via openrazer/polychromatic
         ])
     ))
   ];

@@ -519,11 +519,11 @@
         "wrappers": "wrappers_3"
       },
       "locked": {
-        "lastModified": 1798069749,
-        "narHash": "sha256-0JsSa+mxXW38au3ALMm39HVdnB+a4/yMLsjH3BiFINQ=",
+        "lastModified": 1798136787,
+        "narHash": "sha256-xxgT6eRHI+uIYy2eXd29F1RvKz8DhkQ/8J6u6ZDILUY=",
         "ref": "ta",
-        "rev": "bfe2062f89f761cad3cd03cfca85e960eb5c7d9d",
-        "revCount": 93,
+        "rev": "a203ad6a71689ee08f5c3915917cb466b72f6f62",
+        "revCount": 99,
         "type": "git",
         "url": "ssh://git@codeberg.org/fidgetingbits/introdus"
       },
@@ -1455,11 +1455,11 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1796787155,
-        "narHash": "sha256-buVxjx9JBaAM7XKRxfGqdIn92XEVZ1hJ29mRWmKWcLw=",
+        "lastModified": 1798138118,
+        "narHash": "sha256-+TJ2/+0aTnJ3sVHinhO5s5i7KsNVF1/Q0sQ8NcLKU0I=",
         "owner": "danth",
         "repo": "stylix",
-        "rev": "c8a6be49c0593703dc865c8b139ca3d50ffac451",
+        "rev": "c7492b4f5c76f4718c7062a0f051e71e8611736b",
         "type": "github"
       },
       "original": {
