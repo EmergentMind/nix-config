@@ -249,6 +249,12 @@
       # rebuilding noctalia and to allow binary cache hits if a substituter is added.
       # inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    # file manager
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      # Keep upstream's nixpkgs lock like noctalia to avoid unnecessary rebuilds.
+      # inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     # agent sandbox
     agent-sandbox = {
       url = "github:archie-judd/agent-sandbox.nix";

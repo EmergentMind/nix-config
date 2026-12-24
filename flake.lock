@@ -138,8 +138,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1798134689,
-        "narHash": "sha256-t3l9N72II9r7vkzYuGR2seqkRRHbOjoWk06fwpQtdyM=",
+        "lastModified": 1798137498,
+        "narHash": "sha256-bDmqM0ElQQGUli64x2/gNXFkfr5ZbEoeIZ6ciKnhIyg=",
         "path": "/home/ta/dev/nix/neovim",
         "type": "path"
       },
@@ -489,8 +489,8 @@
         "wrappers": "wrappers_2"
       },
       "locked": {
-        "lastModified": 1798136260,
-        "narHash": "sha256-iinwLQUMd/og1mVpWJZgvHj484LRbw/f8gv1CqVH4uY=",
+        "lastModified": 1798136753,
+        "narHash": "sha256-/Xtki/fvTcCiT6+OPfjM13lfkvRrwf2JWgopJvPebxI=",
         "path": "/home/ta/dev/nix/introdus/ta",
         "type": "path"
       },
@@ -531,6 +531,24 @@
         "ref": "ta",
         "type": "git",
         "url": "ssh://git@codeberg.org/fidgetingbits/introdus"
+      }
+    },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1798067195,
+        "narHash": "sha256-2xlWwzNGMJlpNbSJlh1EVNi1hCF+Ppd+mLS6Ih8otF0=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "4166078ef2d2053b29b4994a2b3a6aaf72327cff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
       }
     },
     "microvm": {
@@ -626,7 +644,7 @@
     },
     "nixos-hardware": {
       "inputs": {
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
         "lastModified": 1797933450,
@@ -787,6 +805,19 @@
     },
     "nixpkgs_4": {
       "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
         "lastModified": 1797333387,
         "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
         "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
@@ -798,7 +829,7 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1797992934,
         "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
@@ -814,7 +845,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_6": {
+    "nixpkgs_7": {
       "locked": {
         "lastModified": 1797460341,
         "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
@@ -848,7 +879,7 @@
     },
     "noctalia": {
       "inputs": {
-        "nixpkgs": "nixpkgs_6"
+        "nixpkgs": "nixpkgs_7"
       },
       "locked": {
         "lastModified": 1798072407,
@@ -1330,13 +1361,14 @@
         "impermanence": "impermanence",
         "introdus": "introdus",
         "introdus-git": "introdus-git",
+        "luciole": "luciole",
         "microvm": "microvm",
         "nix-assets": "nix-assets",
         "nix-index-database": "nix-index-database",
         "nix-secrets": "nix-secrets",
         "nixos-facter-modules": "nixos-facter-modules",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_5",
+        "nixpkgs": "nixpkgs_6",
         "nixpkgs-unstable": "nixpkgs-unstable_3",
         "nixvirt": "nixvirt",
         "noctalia": "noctalia",
