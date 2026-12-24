@@ -5,7 +5,9 @@
 }:
 {
   services.kanshi = {
-    enable = true;
+    # Disabled until profiles are wired to osConfig.monitors; empty settings
+    # writes an empty config file that kanshi fails to parse (crash-looping).
+    enable = false;
     settings = [
       # # FIXME: Come up with a way to define profiles via config.monitors?
       # {
