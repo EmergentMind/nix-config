@@ -1,4 +1,5 @@
 {
+  inputs,
   lib,
   ...
 }:
@@ -54,6 +55,7 @@
         "media"
         "spacer"
         "volume"
+        "yubikey-sound"
         "spacer"
         "tray"
         "notifications"
@@ -269,6 +271,15 @@
     auto_update = "all";
     enabled = [
       "noctalia/timer"
+      "introdus/yubikey-sound-notification"
+    ];
+    source = [
+      {
+        enabled = true;
+        kind = "path";
+        location = "${inputs.introdus}/extras/noctalia/plugins";
+        name = "introdus";
+      }
     ];
   };
   plugin_settings = {
@@ -482,6 +493,9 @@
       hide_when_empty = true;
       label_source = "name";
       max_label_chars = 4;
+    };
+    yubikey-sound = {
+      type = "introdus/yubikey-sound-notification:yubikey-sound";
     };
   };
 }
