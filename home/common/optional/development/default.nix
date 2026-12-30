@@ -19,6 +19,7 @@
         glab # gitlab cli
 
         # nix
+        devenv # environment manager (temporarily on stable: unstable nix-fetchers-2.35 fails against libgit2)
         nixpkgs-review
 
         # networking
@@ -39,7 +40,6 @@
         man-pages-posix
         ;
       inherit (pkgs.unstable)
-        devenv # environment manager
         mob # mob programming tool
         ;
     })
