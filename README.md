@@ -107,14 +107,14 @@ As of September 2025, we've been rethinking how to handle multiple users and the
     - `users` - Host level user configurations present across at least one host.
         - `<user>/keys` - Public keys for the user that are symlinked to ~/.ssh
   - `nixos` - machine specific configurations for NixOS-based hosts
-      - `genoa` - ThinkPad E15 - 3.5/4.7GHz i7-1255U (6C/12T), 16GB RAM
-      - `ghost` - Primary box - 4.8GHz Ryzen 9 5900XT (16C/32T), 64GB RAM, RX 9070XT
+      - `genoa` - Laptop
+      - `ghost` - Primary box
         - microvms/<name> - microvm environments that run on ghost.
       - `grief` - Lab - Qemu VM
-      - `gooey` - stage x
-      - `grovr` - sa laptop
+      - `gooey` - RaspberryPi
+      - `grovr` - Secondary laptop
       - `guppy` - Remote Install Lab - Qemu VM
-      - `gusto` - Theatre mini pc - 3.4GHz N95 (4C/4T), 16GB RAM
+      - `gusto` - Theatre mini pc
       - `iso` - Custom NixOS ISO that incorporates some quality of life configuration for use during installations and recovery
 - `home` - Home-manager configurations, built automatically during host rebuilds.
   - `common` - Shared home-manager configurations consumed the user's machine specific ones.
