@@ -6,13 +6,15 @@
     enable = true;
     exports =
       let
-        gustoIP = config.hostSpec.networking.subnets.grove.hosts.gusto.ip;
         genoaIP = config.hostSpec.networking.subnets.grove.hosts.genoa.ip;
+        gustoIP = config.hostSpec.networking.subnets.grove.hosts.gusto.ip;
+        grovrIP = config.hostSpec.networking.subnets.grove.hosts.grovr.ip;
         genoaGladeIP = config.hostSpec.networking.subnets.glade.hosts.genoa.ip;
+        grovrGladeIP = config.hostSpec.networking.subnets.glade.hosts.grovr.ip;
         options = "rw,sync,no_subtree_check";
       in
       ''
-        /mnt/media1/mediashare ${gustoIP}/24(${options}) ${genoaIP}/24(${options}) ${genoaGladeIP}/24(${options})
+        /mnt/media1/mediashare ${genoaIP}/24(${options}) ${gustoIP}/24(${options}) ${grovrIP}/24(${options} ${genoaGladeIP}/24(${options}) ${grovrGladeIP}/24(${options})
       '';
   };
 }
