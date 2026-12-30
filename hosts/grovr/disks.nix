@@ -12,7 +12,7 @@ in
       {
         # 1TB /dev/sdb
         name = extraDisk1;
-        path = "/dev/disk/by-id/ata-WDC_WDS500G2B0A-00SM50_201723800798-part1";
+        path = "/dev/sdb";
       }
     ];
   };
