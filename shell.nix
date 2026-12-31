@@ -14,7 +14,7 @@
 
     # Bootstrap script settings
     BOOTSTRAP_USER = "ta";
-    BOOTSTRAP_SSH_PORT = "22";
+    BOOTSTRAP_SSH_PORT = toString secrets.networking.ports.tcp.ssh;
     BOOTSTRAP_SSH_KEY = "~/.ssh/id_yubikey";
     NIX_SECRETS_DIR = "/home/ta/dev/nix/nix-secrets";
 
