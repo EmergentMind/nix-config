@@ -168,6 +168,7 @@
               system
               pkgs
               lib
+              secrets
               ;
           };
         };

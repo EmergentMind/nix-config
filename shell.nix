@@ -3,6 +3,7 @@
   pkgs,
   checks,
   lib,
+  secrets,
   ...
 }:
 {
@@ -48,6 +49,7 @@
         # with optional per-host locking support
         (pkgs.introdus.rebuild-host.overrideAttrs (_: {
           perHostLocks = false;
+          sshPort = secrets.networking.ports.tcp.ssh;
         }))
         # New enough to get memory management improvements
         pkgs.unstable.nixVersions.git

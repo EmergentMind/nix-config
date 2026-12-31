@@ -150,7 +150,6 @@ in
         nixosHostsUnlockable
         |> lib.lists.map (host: {
           "${host}-unlock" = lib.hm.dag.entryAfter [ "yubikey-hosts" ] {
-            Host = "${host}-unlock";
             HostName = "${host}.${osConfig.hostSpec.domain}";
             User = "root";
             Port = osConfig.hostSpec.networking.ports.tcp.ssh;
@@ -169,13 +168,11 @@ in
       programs.ssh = {
         settings = {
           # Only forward agent to hosts that need it
-          "forward-agent-hosts" = lib.hm.dag.entryAfter [ "yubikey-hosts" ] {
-            Host = forwardAgentHostsString;
+          "${forwardAgentHostsString}" = lib.hm.dag.entryAfter [ "yubikey-hosts" ] {
             ForwardAgent = true;
           };
 
-          "git" = {
-            Host = "github.com gitlab.com codeberg.org git.sr.ht";
+          "github.com gitlab.com codeberg.org git.sr.ht" = {
             User = "git";
             # NOTE: not included above because we may need to supply a token when using iso, etc. Also don't want to forward
             # the agent to git servers.
@@ -201,8 +198,7 @@ in
           };
         }
         // lib.optionalAttrs cfg.useYubikey {
-          "yubikey-hosts" = lib.hm.dag.entryAfter [ "*" ] {
-            Host = ykHosts;
+          "${ykHosts}" = lib.hm.dag.entryAfter [ "*" ] {
             IdentitiesOnly = true;
             IdentityFile = identityFiles;
           };
