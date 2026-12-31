@@ -2,6 +2,7 @@
 //
 // ========== Startup ==========
 //
+spawn-at-startup "wl-gammarelay-rs"
 spawn-at-startup "signal-desktop"
 spawn-at-startup "/run/current-system/sw/bin/protonvpn-app"
 spawn-at-startup "yubioath-flutter"

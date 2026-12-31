@@ -48,9 +48,14 @@ binds {
   Super+m hotkey-overlay-title="Monitors off" {
     power-off-monitors
   }
-  // Super+Shift+n {spawn toggleMonitorsNonPrimary}
-  Super+n {
-    spawn "toggleMonitorZen"
+  Super+n hotkey-overlay-title="Toggle zen mode" {
+    spawn "toggle-monitor-mode" "zen"
+  }
+  Super+Shift+n hotkey-overlay-title="Toggle game mode" {
+    spawn "toggle-monitor-mode" "game"
+  }
+  Super+Alt+n hotkey-overlay-title="Toggle focus mode" {
+    spawn "toggle-monitor-mode" "focus"
   }
   //
   // ========== Workspace actions ==========
