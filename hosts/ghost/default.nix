@@ -153,6 +153,9 @@
     ];
   };
 
+  # TPM-sealed PQ age key for host sops secrets
+  emergentmind.tpmSopsKey.enable = true;
+
   # Connect our NUT client to the UPS on the network
   services.ups = {
     client.enable = true;

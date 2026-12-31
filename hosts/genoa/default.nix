@@ -105,6 +105,9 @@
     ];
   };
 
+  # TPM-sealed PQ age key for host sops secrets
+  emergentmind.tpmSopsKey.enable = true;
+
   #Firmwareupdater
   #  $ fwupdmgr update
   services.fwupd.enable = true;

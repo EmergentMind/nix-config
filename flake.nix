@@ -26,6 +26,7 @@
             # '//' in case I want to test something
             // (import ./lib {
               inherit (nixpkgs) lib;
+              secrets = nix-secrets;
             });
         }
       );

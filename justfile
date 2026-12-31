@@ -1,6 +1,6 @@
 # Define path to helpers
 
-export HELPERS_PATH := justfile_directory() + "../introdus/pkgs/introdus-helpers/helpers.sh"
+export HELPERS_PATH := justfile_directory() + "/../introdus/ta/pkgs/introdus-helpers/helpers.sh"
 
 [private]
 default:
@@ -136,6 +136,131 @@ sops-update-user-age-key USER HOST KEY:
 [group("secrets")]
 sops-update-host-age-key HOST KEY:
     just sops-update-age-key hosts {{ HOST }} {{ KEY }}
+
+# Fetch a host's TPM-sealed PQ sops age public key into nix-secrets
+[group("secrets")]
+tpm-sops-pubkey HOST=`hostname`:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    secrets="${NIX_SECRETS_DIR:-../nix-secrets}"
+    dest="${secrets}/keys/{{ HOST }}/tpm"
+    mkdir -p "${dest}"
+
+    fetch_cmd="sudo sh -c 'for f in /persist/etc/sops/tpm/age.pub /etc/sops/tpm/age.pub; do [ -e \"\$f\" ] && cat \"\$f\" && break; done'"
+    if [ "{{ HOST }}" = "$(hostname)" ]; then
+      pub=$(eval "${fetch_cmd}")
+    else
+      pub=$(ssh "{{ HOST }}" "${fetch_cmd}")
+    fi
+
+    if [[ "${pub}" != age1pq1* ]] || [[ "${#pub}" -ne 1959 ]]; then
+      echo "ERROR: Expected a 1959-char age1pq1... key from {{ HOST }}, got ${#pub} chars." >&2
+      echo "Check: systemctl status sops-tpm-keygen" >&2
+      exit 1
+    fi
+
+    printf '%s\n' "${pub}" >"${dest}/sops-age.pub"
+    git -C "${secrets}" add "keys/{{ HOST }}/tpm/sops-age.pub"
+    echo "{{ HOST }}: saved ${dest}/sops-age.pub"
+    echo "Next: commit & push nix-secrets, update nix-secrets lock, and rebuild {{ HOST }} (so it unseals /run/sops-age/key)."
+
+# Switch HOST's .sops.yaml host recipient to its TPM-sealed PQ age key and rekey
+[group("secrets")]
+sops-tpm-recipient HOST=`hostname`:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source {{ HELPERS_PATH }}
+    secrets="${NIX_SECRETS_DIR:-../nix-secrets}"
+    export NIX_SECRETS_DIR="${secrets}" SOPS_FILE="${secrets}/.sops.yaml"
+
+    pub="${secrets}/keys/{{ HOST }}/tpm/sops-age.pub"
+    [ -s "${pub}" ] || { red "No ${pub}; run 'just tpm-sops-pubkey {{ HOST }}' first"; exit 1; }
+
+    if [ "{{ HOST }}" = "$(hostname)" ]; then
+      sudo test -s /run/sops-age/key || { red "{{ HOST }} has no unsealed key in /run/sops-age/key; rebuild it first"; exit 1; }
+    else
+      ssh "{{ HOST }}" sudo test -s /run/sops-age/key || { red "{{ HOST }} has no unsealed key in /run/sops-age/key; rebuild it first"; exit 1; }
+    fi
+
+    pub_val=$(tr -d '\n' <"${pub}")
+    if [[ "${pub_val}" != age1pq1* ]] || [[ "${#pub_val}" -ne 1959 ]]; then
+      red "ERROR: Unexpected PQ public key format or length (${#pub_val}) in ${pub}"
+      exit 1
+    fi
+
+    (cd "${secrets}" && sops -d "sops/{{ HOST }}.yaml" >/dev/null) || {
+      red "Can't decrypt sops/{{ HOST }}.yaml here"
+      exit 1
+    }
+
+    sops_update_age_key hosts "{{ HOST }}" "${pub_val}"
+    just sops-rekey
+
+    echo
+    green "Done switching {{ HOST }} host recipient to its TPM-sealed PQ key!"
+    echo "Next: commit & push nix-secrets, update nix-secrets lock, rebuild {{ HOST }}, and run 'check-sops'."
+
+# Rotate a user age key (e.g. ta_gusto, ta_ghost, ta) to a new PQ age key, update .sops.yaml, and rekey
+[group("secrets")]
+sops-rotate-user-age-key TARGET:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source {{ HELPERS_PATH }}
+
+    target="{{ TARGET }}"
+    if [[ -z $(yq ".keys.users[] | select(anchor == \"${target}\")" "${SOPS_FILE}") ]]; then
+      red "ERROR: No user anchor '&${target}' found in ${SOPS_FILE}"
+      exit 1
+    fi
+
+    keypair=$(age-keygen -pq 2>/dev/null)
+    public_key=$(echo "${keypair}" | age-keygen -y)
+    secret_key=$(echo "${keypair}" | grep '^AGE-SECRET-KEY-')
+
+    if [[ "${public_key}" != age1pq1* ]] || [[ "${#public_key}" -ne 1959 ]]; then
+      red "ERROR: Unexpected PQ public key format or length (${#public_key})"
+      exit 1
+    fi
+
+    if [[ "${target}" == *_* ]]; then
+      host="${target#*_}"
+      secret_file="${NIX_SECRETS_DIR}/sops/${host}.yaml"
+      if [[ ! -f "${secret_file}" ]]; then
+        red "ERROR: Host secret file not found: ${secret_file}"
+        exit 1
+      fi
+
+      green "Updating keys.age in ${secret_file}"
+      sops --config "${SOPS_FILE}" --set "[\"keys\"][\"age\"] \"${secret_key}\"" "${secret_file}"
+      sops_update_age_key users "${target}" "${public_key}"
+      just sops-rekey
+
+      echo
+      green "Done rotating ${target}!"
+      echo "Next steps:"
+      echo "  1. Commit & push nix-secrets"
+      echo "  2. Update nix-secrets flake input if needed and rebuild ${host}"
+      echo "     (sops-nix will extract the new key to ~/.config/sops/age/keys.txt)"
+    else
+      umask 077
+      tmp_key=$(mktemp "${TMPDIR:-/tmp}/sops-${target}-XXXXXX.txt")
+      printf '%s\n' "${keypair}" >"${tmp_key}"
+      echo
+      green "Generated new PQ keypair for primary user '&${target}'."
+      echo "Private key saved to: ${tmp_key} (mode 0600)"
+      echo "Store this key safely in your password manager / offline backup BEFORE continuing."
+      read -r -p "Press Enter once backed up (or Ctrl-C to abort): " _
+
+      sops_update_age_key users "${target}" "${public_key}"
+      just sops-rekey
+
+      echo
+      green "Done rotating ${target}!"
+      echo "Next steps:"
+      echo "  1. Test decrypting a file with the new key: SOPS_AGE_KEY_FILE=${tmp_key} sops -d ${NIX_SECRETS_DIR}/sops/shared.yaml >/dev/null"
+      echo "  2. Commit & push nix-secrets"
+      echo "  3. Delete ${tmp_key} once safely backed up"
+    fi
 
 # Automatically create creation rules entries for a <host>.yaml file for host-specific secrets
 [group("secrets")]
