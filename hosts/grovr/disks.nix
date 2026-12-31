@@ -4,15 +4,16 @@ let
 in
 {
   system.disks = {
-    primary = "/dev/sda";
+    # 128GB /dev/sda (Kingston SSD)
+    primary = "/dev/disk/by-id/ata-KINGSTON_RBUSNS8180S3128GI_50026B7E73A0C90A";
     bootSize = "1G";
     swapSize = "16G";
     luks.enable = false;
     extraDisks = [
       {
-        # 1TB /dev/sdb
+        # 1TB /dev/sdb (WD HDD)
         name = extraDisk1;
-        path = "/dev/sdb";
+        path = "/dev/disk/by-id/ata-WDC_WD10SPZX-21Z10T0_WD-WXE1A67E6H69";
       }
     ];
   };
