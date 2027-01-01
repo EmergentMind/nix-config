@@ -39,7 +39,7 @@ let
       NON_PRIMARY=("DP-2" "DP-3" "HDMI-A-1")
 
       # Software brightness via wlr-gamma-control (0.0 = black, 0.05-0.1 = dimmed)
-      DIM_BRIGHTNESS="0.5"
+      DIM_BRIGHTNESS="0.1"
       FULL_BRIGHTNESS="1.0"
 
       STATE_DIR="''${XDG_RUNTIME_DIR:-/tmp}"
