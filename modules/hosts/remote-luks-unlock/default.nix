@@ -151,7 +151,7 @@ in
             '';
           }
           // lib.optionalAttrs cfg.notify.enable {
-            # Available so msmtp can switch from `tls_certcheck off` to `tls_trust_file`
+            # msmtp verifies the SMTP server's certificate against this bundle
             "/etc/ssl/certs/ca-certificates.crt".source = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
           };
           users.root.shell = if cfg.unlockOnly then "/bin/systemd-tty-ask-password-agent" else "/bin/bash";
@@ -240,8 +240,7 @@ in
         syslog LOG_MAIL
         tls on
         tls_starttls on
-        # TODO: replace with tls_trust_file /etc/ssl/certs/ca-certificates.crt once local SMTP server has a trusted cert
-        tls_certcheck off
+        tls_trust_file /etc/ssl/certs/ca-certificates.crt
         user ${cfg.notify.user}
       '';
     };
