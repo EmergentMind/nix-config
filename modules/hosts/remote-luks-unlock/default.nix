@@ -135,6 +135,7 @@ in
             syslog LOG_MAIL
             tls on
             tls_starttls on
+            # TODO: replace with tls_trust_file once local SMTP server has a trusted cert
             tls_certcheck off
             user ${cfg.notify.user}
           '';

@@ -92,7 +92,7 @@ in
         ++ nixosHostNames # Auto-generated entries
         ++ secrets.networking.ssh.ykDomainHosts; # Secret entries
       ykNoDomainHosts =
-        cfg.ykDomainHosts # Configured entries
+        cfg.ykNoDomainHosts # Configured entries
         ++ nixosHostsUnlockableNames # Auto-generated unlock entries
         ++ secrets.networking.ssh.ykNoDomainHosts; # Secret entries
 

@@ -76,4 +76,3 @@ done
 file_type=$(get_file_type "$current_link")
 final_path_color_code=$(get_color_code "${file_type}")
 echo -e "Final path: \e[${final_path_color_code}m$current_link\e[0m"
-cho -e "Final path: \e[${final_path_color_code}m$current_link\e[0m"

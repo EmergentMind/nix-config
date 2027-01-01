@@ -61,14 +61,14 @@ in
             Table = "main";
             Priority = 999;
           }
-          # Route everything else over VPN if enabled
-          # FIXME: This could move to vpn.nix, but then we'd need to track/sync the rule name
-          (lib.optionalAttrs cfg.vpn.enable {
-            From = vm-lan.cidr;
-            Table = vpnCfg.tableNum;
-            Priority = 1000;
-          })
-        ];
+        ]
+        # Route everything else over VPN if enabled
+        # FIXME: This could move to vpn.nix, but then we'd need to track/sync the rule name
+        ++ lib.optional cfg.vpn.enable {
+          From = vm-lan.cidr;
+          Table = vpnCfg.tableNum;
+          Priority = 1000;
+        };
       };
 
       # Creates a tap between vbr-microvms and all vms that follow the microvm-*

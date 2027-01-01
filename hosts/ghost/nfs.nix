@@ -14,7 +14,7 @@
         options = "rw,sync,no_subtree_check";
       in
       ''
-        /mnt/media1/mediashare ${genoaIP}/24(${options}) ${gustoIP}/24(${options}) ${grovrIP}/24(${options} ${genoaGladeIP}/24(${options}) ${grovrGladeIP}/24(${options})
+        /mnt/media1/mediashare ${genoaIP}/32(${options}) ${gustoIP}/32(${options}) ${grovrIP}/32(${options}) ${genoaGladeIP}/32(${options}) ${grovrGladeIP}/32(${options})
       '';
   };
 }

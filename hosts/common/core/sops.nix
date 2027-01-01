@@ -87,7 +87,6 @@ in
       group = config.users.users.${config.hostSpec.primaryUsername}.group;
     in
     ''
-      mkdir -p ${ageFolder} || true
-      chown -R ${user}:${group} ${config.hostSpec.home}/.config
+      install -d -m 0700 -o "${user}" -g "${group}" "${ageFolder}"
     '';
 }

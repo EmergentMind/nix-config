@@ -46,7 +46,10 @@
 
     # Access token prevents github rate limiting if you have to nix flake update a bunch
     extraOptions =
-      if config ? "sops" then "!include ${config.sops.secrets."tokens/nix-access-tokens".path}" else "";
+      if config ? "sops" && config.sops.secrets ? "tokens/nix-access-tokens" then
+        "!include ${config.sops.secrets."tokens/nix-access-tokens".path}"
+      else
+        "";
 
     # Disabled because we use nh
     # gc = {

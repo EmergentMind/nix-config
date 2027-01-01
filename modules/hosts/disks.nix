@@ -291,7 +291,8 @@ in
       #
       environment = {
         etc.crypttab.text =
-          lib.optionalString (!config.hostSpec.isMinimal && !(builtins.isNull cfg.extraDisks))
+          lib.optionalString
+            (cfg.luks.enable && !config.hostSpec.isMinimal && !(builtins.isNull cfg.extraDisks))
             (
               let
                 keyPath = "${
