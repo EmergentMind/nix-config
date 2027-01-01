@@ -205,7 +205,10 @@ in
         # Export variables not used directly in script, or only used in some scripts
         export BORG_BTRFS_VOLUME="''${BORG_BTRFS_VOLUME:-${cfg.borgBtrfsVolume}}"
         export BORG_BTRFS_SUBVOLUME="''${BORG_BTRFS_SUBVOLUME:-${cfg.borgBtrfsSubvolume}}"
-        export BORG_PASSPHRASE="''${BORG_PASSPHRASE:-$(cat /etc/borg/passphrase)}"
+        # Use BORG_PASSCOMMAND instead of BORG_PASSPHRASE so the secret isn't exposed in process env
+        if [ -z "''${BORG_PASSPHRASE:-}" ]; then
+          export BORG_PASSCOMMAND="cat /etc/borg/passphrase"
+        fi
         export BORG_RSH="ssh -i $BORG_SSH_KEY -l$BORG_USER -oport=$BORG_PORT"
         export BORG_EXPIRY="--keep-daily=${lib.toString cfg.borgBackupExpiryDaily} \
           --keep-weekly=${lib.toString cfg.borgBackupExpiryWeekly} \
@@ -216,21 +219,23 @@ in
           mkdir -p "$BORG_CACHE_DIR"
         fi
 
-        # Non-variable options
-        export BORG_RELOCATED_REPO_ACCESS_IS_OK=yes
-        export BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=yes
+        # Intentionally do NOT set BORG_RELOCATED_REPO_ACCESS_IS_OK or
+        # BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK so Borg fails closed on
+        # unexpected repo moves or unencrypted endpoints.
       '';
 
       shellScriptEmail = ''
         function email_results() {
-          TMPDIR=$(mktemp -d)
-          cat >"$TMPDIR"/backup-mail.txt <<-EOF
+          local maildir
+          maildir=$(mktemp -d)
+          trap 'rm -rf "$maildir"' RETURN
+          cat >"$maildir"/backup-mail.txt <<-EOF
         From:${cfg.borgNotifyFrom}
         Subject: [${config.networking.hostName}] $(date) Backup
 
         $(cat "$LOGFILE")
         EOF
-          msmtp -t ${cfg.borgNotifyTo} <"$TMPDIR"/backup-mail.txt
+          msmtp -t ${cfg.borgNotifyTo} <"$maildir"/backup-mail.txt
         }
       '';
       #TODO ask about this
@@ -267,9 +272,11 @@ in
           parse_args "0" "$@"
           LOGFILE="${cfg.borgBackupLogPath}"
           function borg_backup() {
-            MOUNTDIR=$(mktemp -d)
-            mount -t btrfs -o subvol=/ "$BORG_BTRFS_VOLUME" "$MOUNTDIR"
-            BACKUP_PATH="$MOUNTDIR/$BORG_BTRFS_SUBVOLUME"
+            local mountdir
+            mountdir=$(mktemp -d)
+            trap 'if mountpoint -q "$mountdir" 2>/dev/null; then umount "$mountdir" || true; fi; rmdir "$mountdir" 2>/dev/null || true' RETURN
+            mount -t btrfs -o subvol=/ "$BORG_BTRFS_VOLUME" "$mountdir"
+            BACKUP_PATH="$mountdir/$BORG_BTRFS_SUBVOLUME"
             # Borg doesn't let you specify the source parent folder that you want to recover, we enter the temp folder to
             # prevent it from showing up while doing recoveries
             cd "$BACKUP_PATH"
@@ -281,7 +288,6 @@ in
               borg prune $BORG_REMOTE_PATH -v --list "$BORG_REMOTE_REPO" --glob-archives "$BORG_HOST-*" $BORG_EXPIRY
             fi
             cd -
-            umount "$MOUNTDIR"
           }
           borg_backup >$LOGFILE 2>&1
           email_results
@@ -434,7 +440,7 @@ in
           borg delete --dry-run $BORG_REMOTE_PATH -v --list \
             "$BORG_REMOTE_REPO"::"$backup_name" \
             ''${POSITIONAL_ARGS[@]:1:''${#POSITIONAL_ARGS[@]}-1}
-          echo "Deleted backup $backup_name"
+          echo "Dry-run complete for $backup_name (remove --dry-run to actually delete)"
         '';
       };
       borg-backup-restore = pkgs.writeShellApplication {

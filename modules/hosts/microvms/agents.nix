@@ -31,8 +31,14 @@ in
   # See ./default for why
   systemd.services.microvm-prepare-agent-secrets = {
     description = "Stage SOPS agent secrets for microVM";
-    requires = [ "sysinit-reactivation.target" ];
+    # Also run on every switch, after activation has put new secrets in place
+    wantedBy = [
+      "multi-user.target"
+      "sysinit-reactivation.target"
+    ];
     partOf = [ "sysinit-reactivation.target" ];
+    after = [ "sops-install-secrets.service" ];
+    before = [ "microvm-virtiofsd@${vmSpecs.name}.service" ];
 
     serviceConfig = {
       Type = "oneshot";

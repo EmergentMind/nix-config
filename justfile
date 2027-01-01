@@ -86,15 +86,23 @@ iso-install DRIVE HOST=`hostname`:
     sudo dd if=$(eza --sort changed result/iso/*.iso | tail -n1) of={{ DRIVE }} bs=4M status=progress oflag=sync
 
 # Configure a drive password using disko
+# FIXME: update path — hosts/common/disks/btrfs-luks-impermanence-disko.nix no longer exists
 [group("misc")]
-disko DRIVE PASSWORD:
-    echo "{{ PASSWORD }}" > /tmp/disko-password
+disko DRIVE:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    umask 077
+    pwfile=$(mktemp)
+    trap 'rm -f "$pwfile"' EXIT
+    read -rsp "LUKS password: " pw
+    echo
+    printf '%s' "$pw" > "$pwfile"
+    unset pw
     sudo nix --experimental-features "nix-command flakes pipe-operators" run github:nix-community/disko -- \
       --mode disko \
       hosts/common/disks/btrfs-luks-impermanence-disko.nix \
       --arg disk '"{{ DRIVE }}"' \
-      --arg password '"{{ PASSWORD }}"'
-    rm /tmp/disko-password
+      --arg passwordFile "\"$pwfile\""
 
 # Run nixos-rebuild on the remote host
 [group("building")]
@@ -231,7 +239,13 @@ sops-rotate-user-age-key TARGET:
       fi
 
       green "Updating keys.age in ${secret_file}"
-      sops --config "${SOPS_FILE}" --set "[\"keys\"][\"age\"] \"${secret_key}\"" "${secret_file}"
+      umask 077
+      tmp_plain=$(mktemp)
+      trap 'rm -f "$tmp_plain"' EXIT
+      sops --config "${SOPS_FILE}" -d "${secret_file}" > "${tmp_plain}"
+      NEW_AGE_KEY="${secret_key}" yq -i '.keys.age = strenv(NEW_AGE_KEY)' "${tmp_plain}"
+      sops --config "${SOPS_FILE}" -e --filename-override "${secret_file}" "${tmp_plain}" > "${secret_file}.new"
+      mv "${secret_file}.new" "${secret_file}"
       sops_update_age_key users "${target}" "${public_key}"
       just sops-rekey
 

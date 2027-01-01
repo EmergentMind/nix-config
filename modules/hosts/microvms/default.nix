@@ -110,8 +110,14 @@ in
     # the contents directly
     systemd.services.microvm-prepare-secrets = {
       description = "Stage SOPS secrets for microVM";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "sops-nix.service" ];
+      # Also run on every switch, after activation has put new secrets in place
+      wantedBy = [
+        "multi-user.target"
+        "sysinit-reactivation.target"
+      ];
+      partOf = [ "sysinit-reactivation.target" ];
+      after = [ "sops-install-secrets.service" ];
+      before = map (name: "microvm-virtiofsd@${name}.service") (lib.attrNames config.microvm.vms);
 
       serviceConfig = {
         Type = "oneshot";

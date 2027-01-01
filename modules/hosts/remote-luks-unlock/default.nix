@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -87,13 +88,14 @@ in
               example = "notifications@example.com";
               description = "SMTP username for authentication";
             };
-            password = lib.mkOption {
+            passwordSopsKey = lib.mkOption {
               type = lib.types.str;
-              default = lib.readFile ./secret;
-              example = "foo";
+              default = "passwords/email/luks_unlock";
+              example = "passwords/email/luks_unlock";
               description = ''
-                SMTP password for authentication.\n
-                NOTE: the default './secret' file read should be encrypted using git-crypt or similar. See .gitattributes for example
+                SOPS secret key containing the SMTP password for authentication (read from
+                `nix-secrets/sops/shared.yaml` and rendered into `/etc/msmtprc` via `sops.templates`
+                so the password is never copied to `/nix/store`).
               '';
             };
           };
@@ -119,26 +121,10 @@ in
       in
       {
         luks.forceLuksSupportInInitrd = true;
-        # Setup the host key as a secret in initrd, so it's not exposed in the /nix/store
-        # this is all too earlier for sops
-        secrets = lib.optionalAttrs cfg.notify.enable {
-          "/etc/msmtprc" = pkgs.writeText "msmtprc" ''
-            defaults
-            syslog on
-
-            account default
-            auth on
-            from ${cfg.notify.from}
-            host ${cfg.notify.server}
-            password ${cfg.notify.password}
-            port ${lib.toString cfg.notify.port}
-            syslog LOG_MAIL
-            tls on
-            tls_starttls on
-            # TODO: replace with tls_trust_file once local SMTP server has a trusted cert
-            tls_certcheck off
-            user ${cfg.notify.user}
-          '';
+        # Runtime files from sops, appended to the initrd at bootloader install
+        # so the SMTP password is never exposed in `/nix/store`
+        secrets = lib.optionalAttrs (cfg.notify.enable && !config.hostSpec.isMinimal) {
+          "/etc/msmtprc" = config.sops.templates."initrd-msmtprc".path;
         };
         network = {
           enable = true;
@@ -159,9 +145,15 @@ in
         systemd = {
           enable = true;
           emergencyAccess = cfg.unlockOnly;
-          contents."/etc/motd".text = ''
-            Use systemd-tty-ask-password-agent
-          '';
+          contents = {
+            "/etc/motd".text = ''
+              Use systemd-tty-ask-password-agent
+            '';
+          }
+          // lib.optionalAttrs cfg.notify.enable {
+            # Available so msmtp can switch from `tls_certcheck off` to `tls_trust_file`
+            "/etc/ssl/certs/ca-certificates.crt".source = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+          };
           users.root.shell = if cfg.unlockOnly then "/bin/systemd-tty-ask-password-agent" else "/bin/bash";
 
           extraBin =
@@ -232,6 +224,27 @@ in
           };
         };
       };
+    sops = lib.mkIf (cfg.notify.enable && !config.hostSpec.isMinimal) {
+      secrets.${cfg.notify.passwordSopsKey}.sopsFile =
+        "${lib.toString inputs.nix-secrets}/sops/shared.yaml";
+      templates."initrd-msmtprc".content = ''
+        defaults
+        syslog on
+
+        account default
+        auth on
+        from ${cfg.notify.from}
+        host ${cfg.notify.server}
+        password ${config.sops.placeholder.${cfg.notify.passwordSopsKey}}
+        port ${lib.toString cfg.notify.port}
+        syslog LOG_MAIL
+        tls on
+        tls_starttls on
+        # TODO: replace with tls_trust_file /etc/ssl/certs/ca-certificates.crt once local SMTP server has a trusted cert
+        tls_certcheck off
+        user ${cfg.notify.user}
+      '';
+    };
     assertions = [
       {
         # Use toString instead of string interpolation so Nix checks the path
