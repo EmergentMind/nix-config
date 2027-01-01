@@ -38,8 +38,8 @@ buildGoModule (finalAttrs: {
   # Ensure CGO is enabled for libpcsclite bindings.
   env.CGO_ENABLED = "1";
 
-  # Upstream tests may expect hardware or network depending on tags.
-  doCheck = false;
+  # Upstream tests use a fake YubiKey APDU layer and do not require hardware/network.
+  doCheck = true;
 
   meta = {
     description = "Seamless ssh-agent for YubiKeys with post-quantum hybrid SSH key support";
