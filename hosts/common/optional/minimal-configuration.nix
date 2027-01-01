@@ -76,7 +76,12 @@
 
   services.openssh = {
     enable = true;
-    ports = [ 22 ];
+    # Listen on both 22 (standard bootstrap/ISO) and the configured SSH port
+    # so `bootstrap-nixos` works regardless of BOOTSTRAP_SSH_PORT.
+    ports = lib.unique [
+      22
+      config.hostSpec.networking.ports.tcp.ssh
+    ];
     settings = {
       PermitRootLogin = "yes";
     };
